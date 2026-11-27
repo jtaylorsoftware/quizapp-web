@@ -41,14 +41,16 @@ const Dashboard = () => {
             </Col>
           </Row>
         )}
-        <Row className='pt-1 mt-1'>
-          <Col {...colSize} className='dashboard__block mx-auto'>
-            <ResultList
-              loading={data.results.loading}
-              results={data.results.data ?? []}
-            />
-          </Col>
-        </Row>
+        {user.user!.role === 'student' && (
+          <Row className='pt-1 mt-1'>
+            <Col {...colSize} className='dashboard__block mx-auto'>
+              <ResultList
+                loading={data.results.loading}
+                results={data.results.data ?? []}
+              />
+            </Col>
+          </Row>
+        )}
       </Container>
     </div>
   )
