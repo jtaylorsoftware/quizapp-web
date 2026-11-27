@@ -7,7 +7,9 @@ orbs:
 
 jobs:
   test:
-    executor: node/default
+    executor:
+      name: node/default
+      tag: '26.13.1'
     steps:
       - checkout
       - node/install-packages:
@@ -15,7 +17,9 @@ jobs:
       - run:
           command: npm run test
   build:
-    executor: node/default
+    executor:
+      name: node/default
+      tag: '26.13.1'
     steps:
       - checkout
       - node/install-packages:
