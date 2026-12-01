@@ -41,6 +41,9 @@ jobs:
           path: build/
 
   publish:
+    permissions:
+      contents: read
+      id-token: write
     needs: [test, build]
     if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
@@ -51,7 +54,6 @@ jobs:
           path: build
       - uses: aws-actions/configure-aws-credentials@v6
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
       - run: aws s3 cp build "${{ vars.S3_BUCKET }}" --recursive
