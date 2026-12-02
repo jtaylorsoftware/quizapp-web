@@ -66,7 +66,9 @@ describe('UserInfo', () => {
 
   it("renders the user's role", () => {
     render(<UserInfo />, mockState)
-    expect(screen.getByRole('heading', { name: 'Role: student' })).not.toBeNull()
+    expect(
+      screen.getByRole('heading', { name: 'Role: student' })
+    ).not.toBeNull()
   })
 
   it('calls deleteQuiz when confirming modal delete button', async () => {

@@ -92,7 +92,9 @@ describe('App', () => {
 
     render(<App />, mockState, '/quizzes/quiz-id-0/edit')
 
-    expect(screen.queryByRole('button', { name: 'Confirm Edits' })).not.toBeNull()
+    expect(
+      screen.queryByRole('button', { name: 'Confirm Edits' })
+    ).not.toBeNull()
     expect(
       screen.queryByText(/You are not authorized to view this resource./i)
     ).toBeNull()

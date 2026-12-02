@@ -99,7 +99,9 @@ const Register = () => {
 
     if (password === passwordConfirm) {
       setFormError({ password: undefined, role: undefined })
-      dispatch(register({ username, email, password, role })).then(handleFailure)
+      dispatch(register({ username, email, password, role })).then(
+        handleFailure
+      )
     } else {
       setFormError({
         password: 'Passwords do not match.',
@@ -195,8 +197,7 @@ const Register = () => {
                       className={
                         'rounded border p-3 bg-light' +
                         (formError && formError.role ? ' border-danger' : '')
-                      }
-                    >
+                      }>
                       <div className='border-bottom mb-2 pb-2'>
                         <Form.Check
                           type='checkbox'

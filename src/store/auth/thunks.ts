@@ -11,7 +11,9 @@ import { clearAuthUser, setAuthUser } from './slice'
  *
  * @param userRegistration Registration info for a new user
  */
-export function register(registration: UserRegistration): Thunk<Promise<Failure | null>> {
+export function register(
+  registration: UserRegistration
+): Thunk<Promise<Failure | null>> {
   return async (dispatch) => {
     try {
       const result = await API.User.register(registration)

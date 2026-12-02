@@ -81,7 +81,7 @@ describe('Navbar', () => {
     expect(screen.queryByText('Logout')).not.toBeNull()
   })
 
-    it('displays links for authenticated users with student role', () => {
+  it('displays links for authenticated users with student role', () => {
     const mockStore: Partial<RootState> = {
       alerts: [],
       auth: {

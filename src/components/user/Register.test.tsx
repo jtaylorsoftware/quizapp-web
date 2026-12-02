@@ -14,7 +14,9 @@ import Register from './Register'
 import { UserRegistration } from 'api/models'
 import { Failure } from 'api/result'
 
-const fillValidRegistrationForm = async (user: ReturnType<typeof userEvent.setup>) => {
+const fillValidRegistrationForm = async (
+  user: ReturnType<typeof userEvent.setup>
+) => {
   const value = 'abc123'.repeat(2)
   await user.type(screen.getByPlaceholderText('Username'), value)
   await user.type(screen.getByPlaceholderText('Password'), value)
