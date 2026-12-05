@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { Row, Col } from 'react-bootstrap'
+import { Stack } from 'react-bootstrap'
 
 import {
   deleteUser,
@@ -31,53 +31,36 @@ const UserInfo = () => {
     [dispatch]
   )
   return (
-    <>
-      <Row>
-        <Col>
-          <h1>
-            Hello, <span>{username}</span>
-          </h1>
-        </Col>
-      </Row>
-      <Row className='mb-1'>
-        <Col>
-          <h4 className='mb-0'>
-            Email: <span>{email}</span>
-          </h4>
-        </Col>
-      </Row>
-      <Row>
-        <Col>
-          <h4>
-            Joined: <span>{dateString}</span>
-          </h4>
-        </Col>
-      </Row>
-      <Row>
-        <Col>
-          <h4>
-            Role: <span>{role}</span>
-          </h4>
-        </Col>
-      </Row>
-
-      <EmailForm defaultValue={email} changeEmail={changeEmail} />
-      <PasswordForm changePassword={changePassword} />
-      <Row className='my-2'>
-        <Col>
-          <DeleteButton
-            text='Delete Account'
-            onClick={() => dispatch(deleteUser())}
-            confirm={true}
-            modalConfig={{
-              header: 'Confirm Account Deletion',
-              body: 'Are you sure you want to delete your account? This action is irreversible!',
-              confirmText: 'Yes, delete my account.',
-            }}
-          />
-        </Col>
-      </Row>
-    </>
+    <Stack gap={3}>
+      <Stack gap={1}>
+        <h1 className='mb-0'>
+          Hello, <span>{username}</span>
+        </h1>
+        <h4 className='mb-0'>
+          Email: <span>{email}</span>
+        </h4>
+        <h4 className='mb-0'>
+          Joined: <span>{dateString}</span>
+        </h4>
+        <h4 className='mb-0'>
+          Role: <span>{role}</span>
+        </h4>
+      </Stack>
+      <Stack gap={1}>
+        <EmailForm defaultValue={email} changeEmail={changeEmail} />
+        <PasswordForm changePassword={changePassword} />
+        <DeleteButton
+          text='Delete Account'
+          onClick={() => dispatch(deleteUser())}
+          confirm={true}
+          modalConfig={{
+            header: 'Confirm Account Deletion',
+            body: 'Are you sure you want to delete your account? This action is irreversible!',
+            confirmText: 'Yes, delete my account.',
+          }}
+        />
+      </Stack>
+    </Stack>
   )
 }
 

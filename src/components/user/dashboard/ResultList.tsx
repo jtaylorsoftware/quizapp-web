@@ -30,7 +30,7 @@ const ResultList = ({ loading, results }: Props) => {
           {loading ? (
             <Spinner />
           ) : (
-            <ListGroup className=' w-100'>
+            <>
               {results.length === 0 ? (
                 <Row className='mb-1 align-items-center'>
                   <Col>
@@ -38,15 +38,17 @@ const ResultList = ({ loading, results }: Props) => {
                   </Col>
                 </Row>
               ) : (
-                results.map((result, index) => {
-                  return (
-                    <ListGroup.Item key={index}>
-                      <ResultItem result={result} />
-                    </ListGroup.Item>
-                  )
-                })
+                <ListGroup className=' w-100'>
+                  {results.map((result, index) => {
+                    return (
+                      <ListGroup.Item key={index}>
+                        <ResultItem result={result} />
+                      </ListGroup.Item>
+                    )
+                  })}
+                </ListGroup>
               )}
-            </ListGroup>
+            </>
           )}
         </Col>
       </Row>

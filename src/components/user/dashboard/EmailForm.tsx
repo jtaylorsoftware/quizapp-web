@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react'
 
 import { useConfirmModal } from 'hooks'
-import { Button, Col, Form, Row } from 'react-bootstrap'
+import { Button, Form, Stack } from 'react-bootstrap'
 import { Failure } from 'api/result'
 
 type Props = {
@@ -65,33 +65,29 @@ const EmailForm = ({ defaultValue, changeEmail }: Props) => {
   return (
     <>
       {!isOpen ? (
-        <Row className='my-2'>
-          <Col>
-            <Button variant='info' size='sm' onClick={openForm}>
-              Change Email
-            </Button>
-          </Col>
-        </Row>
+        <Button
+          variant='info'
+          size='sm'
+          className='align-self-start'
+          onClick={openForm}>
+          Change Email
+        </Button>
       ) : (
         <Form onSubmit={handleSubmit}>
-          <Row className='my-2'>
-            <Col>
-              <Form.Control
-                className={formError ? ' is-invalid' : ''}
-                type='email'
-                placeholder='New email'
-                name='email'
-                value={email}
-                onChange={handleChange}
-                required
-              />
-              {formError ? (
-                <div className='invalid-feedback'>{formError}</div>
-              ) : null}
-            </Col>
-          </Row>
-          <Row className='my-2'>
-            <Col>
+          <Stack gap={2}>
+            <Form.Control
+              className={formError ? ' is-invalid' : ''}
+              type='email'
+              placeholder='New email'
+              name='email'
+              value={email}
+              onChange={handleChange}
+              required
+            />
+            {formError ? (
+              <div className='invalid-feedback'>{formError}</div>
+            ) : null}
+            <Stack direction='horizontal' gap={2}>
               <Button
                 type='button'
                 variant='secondary'
@@ -99,15 +95,11 @@ const EmailForm = ({ defaultValue, changeEmail }: Props) => {
                 onClick={closeForm}>
                 Cancel
               </Button>
-            </Col>
-          </Row>
-          <Row className='my-2'>
-            <Col>
               <Button type='submit' variant='primary' size='sm'>
                 Change
               </Button>
-            </Col>
-          </Row>
+            </Stack>
+          </Stack>
         </Form>
       )}
       {Modal}

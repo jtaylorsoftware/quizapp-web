@@ -20,7 +20,11 @@ const DeleteButton = ({ text, onClick, confirm, modalConfig }: Props) => {
   const [Modal, , showModal] = useConfirmModal(config)
   return (
     <>
-      <Button variant='danger' size='sm' onClick={showModal}>
+      <Button
+        variant='danger'
+        size='sm'
+        className='align-self-start'
+        onClick={showModal}>
         {text}
       </Button>
       {confirm && Modal}

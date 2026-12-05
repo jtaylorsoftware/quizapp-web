@@ -1,5 +1,5 @@
 import React from 'react'
-import { Col, ListGroup, Row } from 'react-bootstrap'
+import { ListGroup } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
 
 import { QuizListing } from 'api/models'
@@ -19,51 +19,33 @@ type Props = {
 const QuizList = ({ loading, quizzes }: Props) => {
   return (
     <>
-      <Row className='row mb-2 align-items-center'>
-        <Col>
-          <h3 className='mb-0'>Quizzes You Created:</h3>
-        </Col>
-      </Row>
+      <h3 className='mb-2'>Quizzes You Created:</h3>
 
-      <Row className='mb-1'>
-        <Col>
-          {loading ? (
-            <Spinner />
-          ) : (
-            <>
-              <Row className='mb-2 align-items-center'>
-                <Col>
-                  <h6 className='mb-0'>
-                    {quizzes.length === 0
-                      ? "You haven't made any quizzes!"
-                      : ''}
-                  </h6>
-                </Col>
-              </Row>
-
-              <Row className='mb-1 align-items-center'>
-                <Col>
-                  <Link
-                    to='/quizzes/create'
-                    className='btn btn-success btn-sm ms-auto'>
-                    Create A Quiz
-                  </Link>
-                </Col>
-              </Row>
-
-              <ListGroup className='w-100'>
-                {quizzes.map((quiz, index) => {
-                  return (
-                    <ListGroup.Item key={index}>
-                      <QuizItem quiz={quiz} />
-                    </ListGroup.Item>
-                  )
-                })}
-              </ListGroup>
-            </>
+      {loading ? (
+        <Spinner />
+      ) : (
+        <>
+          {quizzes.length === 0 && (
+            <h6 className='mb-2'>You haven't made any quizzes!</h6>
           )}
-        </Col>
-      </Row>
+
+          <Link
+            to='/quizzes/create'
+            className='btn btn-success btn-sm ms-auto mb-1'>
+            Create A Quiz
+          </Link>
+
+          <ListGroup className='w-100'>
+            {quizzes.map((quiz, index) => {
+              return (
+                <ListGroup.Item key={index}>
+                  <QuizItem quiz={quiz} />
+                </ListGroup.Item>
+              )
+            })}
+          </ListGroup>
+        </>
+      )}
     </>
   )
 }
