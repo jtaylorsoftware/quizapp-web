@@ -39,7 +39,7 @@ const QuizAnswerForm = () => {
   )
   const [submitError, setSubmitError] = useState<Failure | null>(null)
 
-  const responses = useRef<FormResponse[]>()
+  const responses = useRef<FormResponse[]>([])
   useEffect(() => {
     if (quiz) {
       responses.current = quiz.questions.map((question) => ({
@@ -109,16 +109,8 @@ const QuizAnswerForm = () => {
         <Container fluid className='quiz-answer-form'>
           <Row>
             <Col sm={8} className='quiz-answer-form__block mx-auto mt-3'>
-              <Row className='mb-4'>
-                <Col className='d-flex align-items-center'>
-                  <h1 className='mb-0'>{quiz!.title}</h1>
-                </Col>
-              </Row>
-              <Row className='row mb-4'>
-                <Col className='d-flex align-items-center'>
-                  <h3>By {quiz!.user}</h3>
-                </Col>
-              </Row>
+              <h1 className='mb-4'>{quiz!.title}</h1>
+              <h3 className='mb-4'>By {quiz!.user}</h3>
               <QuestionList
                 error={submitError}
                 questions={quiz!.questions}

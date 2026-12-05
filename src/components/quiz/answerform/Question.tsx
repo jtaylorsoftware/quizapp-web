@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import Icon from '@mdi/react'
 import { mdiAlertCircle } from '@mdi/js'
-import { Col, Row } from 'react-bootstrap'
+import { Stack } from 'react-bootstrap'
 
 import MultipleChoiceInput from './MultipleChoice/Input'
 import FillInInput from './Fillin/Input'
@@ -76,29 +76,23 @@ const Question = ({
     onAnswerChanged(answer, questionIndex)
   }
   return (
-    <Row>
-      <Col>
-        <h2 className='mb-0'>
-          {questionIndex + 1}. {question.text}{' '}
-        </h2>
-        {answer == null && highlightMissing ? (
-          <Row className='mb-2'>
-            <Col className='d-flex align-items-center'>
-              <h5 className='text-danger mb-0'>
-                Please input or choose an answer.{' '}
-              </h5>
-              <Icon path={mdiAlertCircle} size={1} color='red' />
-            </Col>
-          </Row>
-        ) : null}
-        <QuestionBody
-          questionIndex={questionIndex}
-          question={question}
-          currentAnswer={answer}
-          onAnswerChanged={selectAnswer}
-        />
-      </Col>
-    </Row>
+    <>
+      <h2 className='mb-0'>
+        {questionIndex + 1}. {question.text}
+      </h2>
+      {answer == null && highlightMissing ? (
+        <span className='h5 text-danger mb-2 d-flex align-items-center gap-1'>
+          Please input or choose an answer.
+          <Icon path={mdiAlertCircle} size='1em' color='red' />
+        </span>
+      ) : null}
+      <QuestionBody
+        questionIndex={questionIndex}
+        question={question}
+        currentAnswer={answer}
+        onAnswerChanged={selectAnswer}
+      />
+    </>
   )
 }
 
