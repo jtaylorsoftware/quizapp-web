@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Col, Row } from 'react-bootstrap'
+import { Col, Row, Stack } from 'react-bootstrap'
 
 import Icon from '@mdi/react'
 import { mdiAlertCircle } from '@mdi/js'
@@ -68,14 +68,10 @@ const QuestionList = ({
   return (
     <>
       {validate && questions.length === 0 ? (
-        <Row className='mb-2'>
-          <Col className=' d-flex align-items-center'>
-            <h5 className='text-danger mb-0'>
-              Please add at least one question.
-            </h5>
-            <Icon path={mdiAlertCircle} size={1} color='red' />
-          </Col>
-        </Row>
+        <span className='h5 text-danger mb-0 d-flex align-items-center gap-1'>
+          Please add at least one question.
+          <Icon path={mdiAlertCircle} size='1em' color='red' />
+        </span>
       ) : null}
       <QuestionEditorList
         editing={editing}

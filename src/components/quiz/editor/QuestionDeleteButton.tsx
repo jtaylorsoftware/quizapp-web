@@ -13,22 +13,15 @@ const QuestionDeleteButton = ({
   editing,
 }: DeleteButtonProps) => {
   return (
-    <>
-      <Row className='mt-2'>
-        <Col className='d-flex align-items-center justify-content-start'>
-          <Button
-            variant='outline-danger'
-            size='sm'
-            className='me-2'
-            onClick={() => {
-              onRemove(index)
-            }}
-            disabled={editing}>
-            Delete Question
-          </Button>
-        </Col>
-      </Row>
-    </>
+    <Button
+      variant='outline-danger'
+      size='sm'
+      onClick={() => {
+        onRemove(index)
+      }}
+      disabled={editing}>
+      Delete Question
+    </Button>
   )
 }
 

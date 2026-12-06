@@ -1,5 +1,5 @@
 import React from 'react'
-import { Button, Col, Form, Row } from 'react-bootstrap'
+import { Button, Form, Stack } from 'react-bootstrap'
 
 import { MultipleChoiceAnswer as Answer } from 'api/models'
 
@@ -32,42 +32,38 @@ const AnswerEditor = ({
   onRemove,
 }: Props) => {
   return (
-    <>
-      <div className={'p-1 answer' + (correct ? ' answer--selected' : '')}>
-        <Row className='mt-2 mb-1'>
-          <Col className='d-flex align-items-start'>
-            <Form.Check
-              type='radio'
-              className='mb-1'
-              name={id}
-              id={id}
-              value={index}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                const checked = e.target.checked
-                onChecked(checked)
-              }}
-              checked={correct}
-              disabled={editing}
-              label={`${index + 1}.`}
-            />
-
-            <Button
-              variant='outline-danger'
-              size='sm'
-              className='ms-auto'
-              onClick={onRemove}
-              disabled={editing}>
-              Delete
-            </Button>
-          </Col>
-        </Row>
-        <AnswerText
-          defaultValue={value.text}
-          validate={validate}
-          onChange={onChange}
+    <div className={'p-1 answer' + (correct ? ' answer--selected' : '')}>
+      <Stack direction='horizontal' className='mt-2 mb-1'>
+        <Form.Check
+          type='radio'
+          className='mb-1'
+          name={id}
+          id={id}
+          value={index}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+            const checked = e.target.checked
+            onChecked(checked)
+          }}
+          checked={correct}
+          disabled={editing}
+          label={`${index + 1}.`}
         />
-      </div>
-    </>
+
+        <Button
+          variant='outline-danger'
+          size='sm'
+          className='ms-auto'
+          onClick={onRemove}
+          disabled={editing}>
+          Delete
+        </Button>
+      </Stack>
+      <AnswerText
+        defaultValue={value.text}
+        validate={validate}
+        onChange={onChange}
+      />
+    </div>
   )
 }
 
