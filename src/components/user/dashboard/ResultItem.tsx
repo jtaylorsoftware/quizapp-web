@@ -27,14 +27,20 @@ const ResultItem = ({
   return (
     <>
       <Row className='mb-1 align-items-center'>
-        <Col className='d-flex align-items-center justify-content-start'>
+        <Col
+          xs={12}
+          sm
+          className='d-flex align-items-center justify-content-start'>
           <h4 className='mb-0'>{title}</h4>
         </Col>
-        <Col className='d-flex align-items-center justify-content-end'>
+        <Col
+          xs={12}
+          sm
+          className='d-flex align-items-center justify-content-start justify-content-sm-end'>
           <Button
             variant='primary'
             size='sm'
-            className='ms-1'
+            className='ms-1-sm'
             disabled={score === undefined}
             onClick={() => goToResult()}>
             Details

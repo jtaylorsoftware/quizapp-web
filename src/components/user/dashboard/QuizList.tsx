@@ -20,7 +20,6 @@ const QuizList = ({ loading, quizzes }: Props) => {
   return (
     <>
       <h3 className='mb-2'>Quizzes You Created:</h3>
-
       {loading ? (
         <Spinner />
       ) : (
@@ -28,14 +27,12 @@ const QuizList = ({ loading, quizzes }: Props) => {
           {quizzes.length === 0 && (
             <h6 className='mb-2'>You haven't made any quizzes!</h6>
           )}
-
           <Link
             to='/quizzes/create'
             className='btn btn-success btn-sm ms-auto mb-1'>
             Create A Quiz
           </Link>
-
-          <ListGroup className='w-100'>
+          <ListGroup>
             {quizzes.map((quiz, index) => {
               return (
                 <ListGroup.Item key={index}>

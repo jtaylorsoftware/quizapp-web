@@ -1,5 +1,5 @@
 import React from 'react'
-import { Col, ListGroup, Row } from 'react-bootstrap'
+import { ListGroup } from 'react-bootstrap'
 
 import ResultItem from './ResultItem'
 import Spinner from 'components/common/Spinner'
@@ -19,39 +19,26 @@ type Props = {
 const ResultList = ({ loading, results }: Props) => {
   return (
     <>
-      <Row className='mb-2 align-items-center'>
-        <Col>
-          <h3 className='mb-0'>Your Quiz Results:</h3>
-        </Col>
-      </Row>
-
-      <Row className='mb-2'>
-        <Col>
-          {loading ? (
-            <Spinner />
+      <h3 className='mb-2'>Your Quiz Results:</h3>
+      {loading ? (
+        <Spinner />
+      ) : (
+        <>
+          {results.length === 0 ? (
+            <h6 className='mb-1'>You haven't taken any quizzes!</h6>
           ) : (
-            <>
-              {results.length === 0 ? (
-                <Row className='mb-1 align-items-center'>
-                  <Col>
-                    <h6 className='mb-0'>You haven't taken any quizzes!</h6>
-                  </Col>
-                </Row>
-              ) : (
-                <ListGroup className=' w-100'>
-                  {results.map((result, index) => {
-                    return (
-                      <ListGroup.Item key={index}>
-                        <ResultItem result={result} />
-                      </ListGroup.Item>
-                    )
-                  })}
-                </ListGroup>
-              )}
-            </>
+            <ListGroup>
+              {results.map((result, index) => {
+                return (
+                  <ListGroup.Item key={index}>
+                    <ResultItem result={result} />
+                  </ListGroup.Item>
+                )
+              })}
+            </ListGroup>
           )}
-        </Col>
-      </Row>
+        </>
+      )}
     </>
   )
 }

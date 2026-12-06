@@ -8,13 +8,20 @@ type Props = {
   onClick: () => void
   confirm?: boolean
   modalConfig?: Partial<ConfirmModalProps>
+  className?: string
 }
 
 /**
  * A button for performing a delete action. If `confirm` is true, renders
  * a `ConfirmModal` to handle confirming the action.
  */
-const DeleteButton = ({ text, onClick, confirm, modalConfig }: Props) => {
+const DeleteButton = ({
+  text,
+  onClick,
+  confirm,
+  modalConfig,
+  className,
+}: Props) => {
   const config = modalConfig ?? {}
   config.onConfirm = onClick
   const [Modal, , showModal] = useConfirmModal(config)
@@ -23,7 +30,7 @@ const DeleteButton = ({ text, onClick, confirm, modalConfig }: Props) => {
       <Button
         variant='danger'
         size='sm'
-        className='align-self-start'
+        className={className}
         onClick={showModal}>
         {text}
       </Button>

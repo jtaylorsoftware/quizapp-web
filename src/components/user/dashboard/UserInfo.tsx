@@ -58,6 +58,7 @@ const UserInfo = () => {
             body: 'Are you sure you want to delete your account? This action is irreversible!',
             confirmText: 'Yes, delete my account.',
           }}
+          className='align-self-start'
         />
       </Stack>
     </Stack>
