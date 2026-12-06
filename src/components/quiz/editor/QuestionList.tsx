@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Col, Row, Stack } from 'react-bootstrap'
+import { Stack } from 'react-bootstrap'
 
 import Icon from '@mdi/react'
 import { mdiAlertCircle } from '@mdi/js'
@@ -81,23 +81,20 @@ const QuestionList = ({
         onRemove={onRemove}
         onChange={onChange}
       />
-      <Row className='mt-4'>
-        <Col className='d-flex align-items-center justify-content-start'>
-          <QuestionTypeDropdownButton
-            disabled={editing}
-            title={
-              (questionType.length !== 0 &&
-                questionTypeDisplay[questionType]) ||
-              'Select Question Type'
-            }
-            onSelect={onTypeSelected}
-          />
-          <AddQuestionButton
-            onClick={addEmptyQuestion}
-            disabled={editing || questionType.length === 0}
-          />
-        </Col>
-      </Row>
+      <Stack direction='horizontal' className='mt-4'>
+        <QuestionTypeDropdownButton
+          disabled={editing}
+          title={
+            (questionType.length !== 0 && questionTypeDisplay[questionType]) ||
+            'Select Question Type'
+          }
+          onSelect={onTypeSelected}
+        />
+        <AddQuestionButton
+          onClick={addEmptyQuestion}
+          disabled={editing || questionType.length === 0}
+        />
+      </Stack>
     </>
   )
 }
