@@ -22,25 +22,17 @@ const colSize = {
 
 const ScoredQuiz = ({ quiz, result }: { quiz: QuizForm; result: Result }) => {
   return (
-    <>
-      <Row className='mb-4'>
-        <Col className='d-flex align-items-center'>
-          <h3 className='mb-0'>
-            Overall score: {(result.score! * 100.0).toFixed(2)}%
-          </h3>
-        </Col>
-      </Row>
+    <div>
+      <h3 className='mb-4'>
+        Overall score: {(result.score! * 100.0).toFixed(2)}%
+      </h3>
       <hr />
-      <Row className='mb-4'>
-        <Col className='d-flex align-items-center'>
-          <h3 className='mb-0'>Graded questions:</h3>
-        </Col>
-      </Row>
+      <h3 className='mb-4'>Graded questions:</h3>
       <ScoredQuestionList
         questions={quiz!.questions}
         results={result!.answers}
       />
-    </>
+    </div>
   )
 }
 
@@ -88,18 +80,10 @@ const QuizResult = () => {
         <Container fluid className='quiz-results'>
           <Row>
             <Col {...colSize} className='quiz-results__block mx-auto'>
-              <Row className='mb-4'>
-                <Col className='d-flex align-items-center'>
-                  <h2 className='mb-0'>
-                    {result!.username}'s results for: <br />"{quiz!.title}"
-                  </h2>
-                </Col>
-              </Row>
-              <Row className='mb-4'>
-                <Col className='d-flex align-items-center'>
-                  <h4>By {quiz!.user}</h4>
-                </Col>
-              </Row>
+              <h2 className='mb-4'>
+                {result!.username}'s results for: <br />"{quiz!.title}"
+              </h2>
+              <h4 className='mb-4'>By {quiz!.user}</h4>
               <hr />
               {quiz!.user !== loggedInUsername && !quiz!.publishResults ? (
                 <h3 className='mb-0'>

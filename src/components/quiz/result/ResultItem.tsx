@@ -1,7 +1,5 @@
 import React from 'react'
-import { Button, Col, Row } from 'react-bootstrap'
-
-import PropTypes from 'prop-types'
+import { Button, Stack } from 'react-bootstrap'
 
 import { useNavigate } from 'react-router-dom'
 import { ResultListing } from 'api/models'
@@ -23,31 +21,19 @@ const ResultItem = ({
 
   return (
     <>
-      <Row className='mb-1 align-items-center'>
-        <Col className='d-flex align-items-center justify-content-start'>
-          <h5 className='mb-0'>Results for {username}:</h5>
-        </Col>
-        <Col className='d-flex align-items-center justify-content-end'>
-          <Button
-            variant='primary'
-            size='sm'
-            className='ms-1'
-            onClick={() => goToResult()}>
-            Details
-          </Button>
-        </Col>
-      </Row>
-      <Row>
-        <Col>
-          <p className='mb-1'>Score: {(score! * 100.0).toFixed(2)}%</p>
-        </Col>
-      </Row>
+      <Stack direction='horizontal' className='mb-1'>
+        <h5 className='mb-1 align-self-start'>Results for {username}:</h5>
+        <Button
+          variant='primary'
+          size='sm'
+          className='ms-auto'
+          onClick={() => goToResult()}>
+          Details
+        </Button>
+      </Stack>
+      <p className='mb-1'>Score: {(score! * 100.0).toFixed(2)}%</p>
     </>
   )
-}
-
-ResultItem.propTypes = {
-  result: PropTypes.object.isRequired,
 }
 
 export default ResultItem

@@ -1,5 +1,4 @@
 import React from 'react'
-import { Row, Col } from 'react-bootstrap'
 
 import {
   FillInResult,
@@ -32,13 +31,9 @@ const QuestionBody = ({ question, result }: BodyProps) => {
     return (
       <>
         {(result as FillInResult).correctAnswer !== undefined ? (
-          <Row className='mb-4'>
-            <Col className='d-flex align-items-center'>
-              <h5 className='mb-0'>
-                Correct answer: {(result as FillInResult).correctAnswer!!}
-              </h5>
-            </Col>
-          </Row>
+          <h5 className='mb-4'>
+            Correct answer: {(result as FillInResult).correctAnswer!!}
+          </h5>
         ) : null}
         <FillInAnswer
           text={(result as FillInResult).answer}
@@ -50,14 +45,10 @@ const QuestionBody = ({ question, result }: BodyProps) => {
     return (
       <>
         {(result as MultipleChoiceResult).correctAnswer !== undefined ? (
-          <Row className='mb-4'>
-            <Col className='d-flex align-items-center'>
-              <h5 className='mb-0'>
-                Correct answer:{' '}
-                {(result as MultipleChoiceResult).correctAnswer!! + 1}
-              </h5>
-            </Col>
-          </Row>
+          <h5 className='mb-4'>
+            Correct answer:{' '}
+            {(result as MultipleChoiceResult).correctAnswer!! + 1}
+          </h5>
         ) : null}
         {question.answers.map((answer, index) => {
           let isCorrect: boolean
@@ -87,14 +78,12 @@ const QuestionBody = ({ question, result }: BodyProps) => {
  */
 const ScoredQuestion = ({ index: questionIndex, question, result }: Props) => {
   return (
-    <Row className='mb-4'>
-      <Col>
-        <h3 className='mb-2'>
-          {questionIndex + 1}. {question.text}
-        </h3>
-        <QuestionBody result={result} question={question} />
-      </Col>
-    </Row>
+    <div className='mb-4'>
+      <h3 className='mb-2'>
+        {questionIndex + 1}. {question.text}
+      </h3>
+      <QuestionBody result={result} question={question} />
+    </div>
   )
 }
 
