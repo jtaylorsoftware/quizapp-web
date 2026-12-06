@@ -52,15 +52,11 @@ const ResultItem = ({
           <small className='text-muted text-start'>by {createdBy} </small>
         </Col>
       </Row>
-      <Row>
-        <Col>
-          {score !== undefined ? (
-            <p className='mb-1'>Score: {(score * 100.0).toFixed(2)}%</p>
-          ) : (
-            <p className='mb-1'>Results not available</p>
-          )}
-        </Col>
-      </Row>
+      {score !== undefined ? (
+        <p className='mb-1'>Score: {(score * 100.0).toFixed(2)}%</p>
+      ) : (
+        <p className='mb-1'>Results not available</p>
+      )}
     </>
   )
 }
