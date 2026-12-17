@@ -81,7 +81,7 @@ const Question = ({
         <h2 className='mb-0'>
           {questionIndex + 1}. {question.text}{' '}
         </h2>
-        {answer == null && highlightMissing ? (
+        {(answer == null || answer === '') && highlightMissing ? (
           <Row className='mb-2'>
             <Col className='d-flex align-items-center'>
               <h5 className='text-danger mb-0'>

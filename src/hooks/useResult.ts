@@ -19,7 +19,7 @@ export const useResultList = <T extends ResultFormat>(
       API.Results.getAllResults(quizId, format).then((result) => {
         if (status.mounted) {
           if (isSuccess(result)) {
-            setResults(result.data.results)
+            setResults(result.data.items as ResultListType<T>)
           } else {
             setError(result)
           }

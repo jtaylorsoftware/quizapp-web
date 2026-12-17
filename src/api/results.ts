@@ -5,18 +5,21 @@ import {
   ResultListType,
   FormResponse,
   IdResult,
+  Page,
 } from './models'
 import { config } from './config'
+import { MAX_PAGE_LIMIT } from 'schemas/common'
 
 /**
- * Gets all results for a quiz in the given format, either listing or full.
+ * Gets the first page of a quiz's results in the given format, either listing or full.
+ * The page holds as many results as the API allows.
  */
 export const getAllResults = async <T extends ResultFormat>(
   quizId: string,
   format: T
-): Promise<ApiResult<{ results: ResultListType<T> }>> => {
+): Promise<ApiResult<Page<ResultListType<T>[number]>>> => {
   const response = await fetch(
-    `${config.baseUrl}/results?quiz=${quizId}&format=${format}`,
+    `${config.baseUrl}/results?quiz=${quizId}&format=${format}&limit=${MAX_PAGE_LIMIT}`,
     {
       method: 'GET',
       headers: {
@@ -25,7 +28,7 @@ export const getAllResults = async <T extends ResultFormat>(
     }
   )
 
-  return parseResponse<{ results: ResultListType<T> }>(response)
+  return parseResponse<Page<ResultListType<T>[number]>>(response)
 }
 
 /**

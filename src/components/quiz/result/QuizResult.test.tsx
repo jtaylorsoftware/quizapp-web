@@ -111,6 +111,17 @@ describe('QuizResult', () => {
     expect(screen.queryByText(/Graded questions/)).toBeNull()
   })
 
+  it('says results are not published when the API leaves out the score', () => {
+    mockUseQuiz.mockReturnValueOnce([mockQuiz, null, false])
+    const { score, answers, ...unpublished } = mockResult
+    mockUseSingleResult.mockReturnValueOnce([unpublished, null, false])
+    render(<QuizResult />, mockState)
+    expect(
+      screen.queryByText(/Results for this quiz are not published/)
+    ).not.toBeNull()
+    expect(screen.queryByText(/Overall score/)).toBeNull()
+  })
+
   it('renders the ScoredQuestionList and its ScoredQuestions', () => {
     mockUseQuiz.mockReturnValueOnce([mockQuiz, null, false])
     mockUseSingleResult.mockReturnValueOnce([mockResult, null, false])

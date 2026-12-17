@@ -8,7 +8,6 @@ import { quiz } from 'mocks/state'
 import QuestionList from './QuestionList'
 
 describe('QuestionList', () => {
-  const error400 = { status: 400, errors: [] }
   let mockState: typeof quiz
   beforeEach(() => {
     mockState = clone(quiz)
@@ -21,16 +20,19 @@ describe('QuestionList', () => {
       />
     )
   })
-  it('should display questions with errors when error state is not null', () => {
+  it('highlights the unanswered questions it is given as invalid', () => {
+    const questions = [...mockState.questions, clone(mockState.questions[0])]
     render(
       <QuestionList
-        error={error400}
-        questions={mockState.questions}
+        invalidQuestions={[1]}
+        questions={questions}
         onAnswerChanged={() => {}}
       />
     )
-    expect(screen.queryAllByText(/please input or choose/i)).toHaveLength(
-      mockState.questions.length
-    )
+    const highlighted = screen.queryAllByText(/please input or choose/i)
+    expect(highlighted).toHaveLength(1)
+    expect(
+      highlighted[0].closest('.row')?.parentElement?.textContent
+    ).toContain(`2. ${questions[1].text}`)
   })
 })

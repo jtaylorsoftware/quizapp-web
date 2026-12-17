@@ -21,6 +21,7 @@ import API from 'api'
 import { ResponseValue } from './onanswerchanged'
 import { Failure, isSuccess } from 'api/api-result'
 import { FormResponse } from 'api/models'
+import { validateResponses } from 'schemas/quiz-answer'
 
 /**
  * Displays a form for a user to take/answer a quiz.
@@ -38,8 +39,9 @@ const QuizAnswerForm = () => {
     'full'
   )
   const [submitError, setSubmitError] = useState<Failure | null>(null)
+  const [invalidQuestions, setInvalidQuestions] = useState<number[]>([])
 
-  const responses = useRef<FormResponse[]>()
+  const responses = useRef<FormResponse[]>(undefined)
   useEffect(() => {
     if (quiz) {
       responses.current = quiz.questions.map((question) => ({
@@ -62,15 +64,37 @@ const QuizAnswerForm = () => {
   }
 
   const submitAnswers = () => {
+    const invalid = validateResponses(responses.current!)
+    setInvalidQuestions(invalid)
+    if (invalid.length > 0) {
+      dispatch(
+        createAlert({
+          msg: 'Please answer every question before submitting.',
+          type: 'danger',
+        })
+      )
+      return
+    }
+
     API.Results.uploadResponses(quizId!, responses.current!).then((result) => {
       if (!isSuccess(result)) {
-        dispatch(
-          createAlert({
-            msg: 'Failed to submit answers - are there invalid or missing answers?',
-            type: 'danger',
-          })
-        )
         setSubmitError(result)
+        if (result.status === 400 || result.status === 422) {
+          setInvalidQuestions(questionsWithErrors(result))
+          dispatch(
+            createAlert({
+              msg: 'Failed to submit answers - are there invalid or missing answers?',
+              type: 'danger',
+            })
+          )
+        } else if (result.status !== 409 && result.status !== 410) {
+          dispatch(
+            createAlert({
+              msg: 'Failed to submit answers. Please try again.',
+              type: 'danger',
+            })
+          )
+        }
       } else {
         dispatch(
           createAlert({
@@ -83,22 +107,24 @@ const QuizAnswerForm = () => {
     })
   }
 
+  /** The questions the API named in its errors, or every question if it named none. */
+  const questionsWithErrors = (failure: Failure) => {
+    const indexes = failure.errors.flatMap((error) =>
+      error.field === 'answers' && typeof error.index === 'number'
+        ? [error.index]
+        : []
+    )
+    return indexes.length > 0 ? indexes : quiz!.questions.map((_, i) => i)
+  }
+
   if (quizLoading || resultLoading) {
     return <Spinner />
   } else if (quizError) {
-    const status = quizError.status
-    if (status === 403 && quizError.errors.length > 0) {
-      const expired = quizError.errors.some((e) => e.field === 'expiration')
-      if (expired) {
-        return <QuizExpiredError />
-      }
-    } else if (status !== 400) {
-      return <ErrorPage status={status} />
-    }
-  } else if (result) {
+    return <ErrorPage status={quizError.status} />
+  } else if (result || submitError?.status === 409) {
     // Result already exists on server for this user
     return <QuizTakenError />
-  } else if (isDateInPast(quiz!.expiration)) {
+  } else if (isDateInPast(quiz!.expiration) || submitError?.status === 410) {
     // Quiz has expired
     return <QuizExpiredError />
   }
@@ -120,7 +146,7 @@ const QuizAnswerForm = () => {
                 </Col>
               </Row>
               <QuestionList
-                error={submitError}
+                invalidQuestions={invalidQuestions}
                 questions={quiz!.questions}
                 onAnswerChanged={changeAnswer}
               />

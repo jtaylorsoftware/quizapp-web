@@ -4,13 +4,12 @@ import { FormQuestion } from 'api/models'
 
 import Question from './Question'
 import { OnAnswerChanged } from './onanswerchanged'
-import { Failure } from 'api/api-result'
 
 type Props = {
   /**
-   * Possible error from submitting quiz
+   * Indexes of the questions whose answers are missing or invalid
    */
-  error?: Failure | null
+  invalidQuestions?: number[]
 
   questions: FormQuestion[]
 
@@ -23,7 +22,11 @@ type Props = {
 /**
  * Displays the questions to the quiz answer form
  */
-const QuestionList = ({ error, questions, onAnswerChanged }: Props) => {
+const QuestionList = ({
+  invalidQuestions = [],
+  questions,
+  onAnswerChanged,
+}: Props) => {
   return (
     <div data-testid='questionlist'>
       {questions.map((question, index) => (
@@ -32,7 +35,7 @@ const QuestionList = ({ error, questions, onAnswerChanged }: Props) => {
           index={index}
           question={question}
           onAnswerChanged={onAnswerChanged}
-          highlightMissing={!!error && error.status === 400}
+          highlightMissing={invalidQuestions.includes(index)}
         />
       ))}
     </div>

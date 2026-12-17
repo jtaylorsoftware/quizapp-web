@@ -101,7 +101,8 @@ const QuizResult = () => {
                 </Col>
               </Row>
               <hr />
-              {quiz!.user !== loggedInUsername && !quiz!.publishResults ? (
+              {(quiz!.user !== loggedInUsername && !quiz!.publishResults) ||
+              result!.score === undefined ? (
                 <h3 className='mb-0'>
                   Results for this quiz are not published.
                 </h3>
