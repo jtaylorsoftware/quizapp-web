@@ -18,7 +18,7 @@ const ResultItem = ({
 }: Props) => {
   const navigate = useNavigate()
   const goToResult = () => {
-    navigate(`/results?quiz=${quizId}&user=${userId}`)
+    navigate(`/quizzes/${quizId}/results/${userId}`)
   }
 
   return (

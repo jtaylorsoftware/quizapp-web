@@ -28,7 +28,7 @@ describe('ResultItem', () => {
     const detailsBtn = screen.getByText('Details')
     await user.click(detailsBtn)
     expect(screen.getByTestId('router-location').textContent).toContain(
-      `/results?quiz=${mockResult.quiz}&user=${mockResult.user}`
+      `/quizzes/${mockResult.quiz}/results/${mockResult.user}`
     )
   })
 })

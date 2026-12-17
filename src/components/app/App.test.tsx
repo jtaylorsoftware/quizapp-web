@@ -136,4 +136,19 @@ describe('App', () => {
       '/quizzes/quiz-id-0/results'
     )
   })
+
+  it("renders a user's result for a quiz on /quizzes/:id/results/:userId", async () => {
+    const { useSingleResult } = await import('hooks')
+    vi.mocked(useSingleResult).mockReturnValueOnce([
+      clone(state.result),
+      null,
+      false,
+    ])
+    mockState.auth!.token = 'token'
+    mockState.auth!.isAuthenticated = true
+
+    render(<App />, mockState, '/quizzes/quiz-id-0/results/user-id-1')
+
+    expect(screen.queryByText(/results for:/i)).not.toBeNull()
+  })
 })

@@ -1,5 +1,5 @@
 import React from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 
 import { Button, Col, Container, Row } from 'react-bootstrap'
 
@@ -8,7 +8,7 @@ import Spinner from 'components/common/Spinner'
 import ScoredQuestionList from './ScoredQuestionList'
 import ErrorPage from 'components/errors/ErrorPage'
 
-import { useQuery, useQuiz, useSingleResult } from 'hooks'
+import { useQuiz, useSingleResult } from 'hooks'
 import { createAlert } from 'store/alerts/thunks'
 import { QuizForm, Result } from 'api/models'
 import { useAppDispatch, useAppSelector } from 'hooks'
@@ -51,9 +51,7 @@ const QuizResult = () => {
   const dispatch = useAppDispatch()
   const loggedInUsername = useAppSelector((state) => state.user.user?.username)
   const navigate = useNavigate()
-  const query = useQuery()
-  const quizId = query.get('quiz')
-  const userId = query.get('user')
+  const { id: quizId, userId } = useParams<{ id: string; userId: string }>()
 
   const [quiz, quizError, quizLoading] = useQuiz(quizId ?? '', 'form')
   const [result, resultError, resultLoading] = useSingleResult(

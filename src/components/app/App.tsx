@@ -74,13 +74,14 @@ const App = () => {
           }
         />
         <Route
-          path='/results'
+          path='/quizzes/:id/results/:userId'
           element={
             <RequireAuth redirectTo={'/login'}>
               <QuizResult />
             </RequireAuth>
           }
         />
+
         <Route element={<ErrorPage status={404} />} />
       </Routes>
     </>

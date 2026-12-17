@@ -45,7 +45,7 @@ describe('ResultItem', () => {
     const detailBtn = screen.getByText(/details/i)
     await user.click(detailBtn)
     expect(screen.getByTestId('router-location').textContent).toContain(
-      `/results?quiz=${result.quiz}&user=${result.user}`
+      `/quizzes/${result.quiz}/results/${result.user}`
     )
   })
 

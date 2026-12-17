@@ -1,4 +1,5 @@
 import React from 'react'
+import { Route, Routes } from 'react-router-dom'
 
 import { render, screen } from 'util/test-utils'
 
@@ -35,6 +36,20 @@ describe('QuizResult', () => {
     mockUseQuiz.mockReturnValueOnce([mockQuiz, null, false])
     mockUseSingleResult.mockReturnValueOnce([mockResult, null, false])
     render(<QuizResult />, mockState)
+  })
+
+  it('loads the quiz and the result named in the path', () => {
+    mockUseQuiz.mockReturnValueOnce([mockQuiz, null, false])
+    mockUseSingleResult.mockReturnValueOnce([mockResult, null, false])
+    render(
+      <Routes>
+        <Route path='/quizzes/:id/results/:userId' element={<QuizResult />} />
+      </Routes>,
+      mockState,
+      '/quizzes/quizid/results/userid'
+    )
+    expect(mockUseQuiz).toHaveBeenCalledWith('quizid', 'form')
+    expect(mockUseSingleResult).toHaveBeenCalledWith('quizid', 'userid', 'full')
   })
 
   it('renders a spinner if quiz is loading', () => {
