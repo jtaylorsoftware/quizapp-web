@@ -1,4 +1,4 @@
-import * as Quiz from './quiz'
+import * as Quiz from './quizzes'
 import * as Results from './results'
 import * as User from './users'
 
