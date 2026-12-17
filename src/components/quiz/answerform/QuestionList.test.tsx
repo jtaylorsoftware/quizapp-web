@@ -32,7 +32,8 @@ describe('QuestionList', () => {
     const highlighted = screen.queryAllByText(/please input or choose/i)
     expect(highlighted).toHaveLength(1)
     expect(
-      highlighted[0].closest('.row')?.parentElement?.textContent
-    ).toContain(`2. ${questions[1].text}`)
+      screen.getByRole('heading', { name: `2. ${questions[1].text}` })
+        .nextElementSibling
+    ).toBe(highlighted[0])
   })
 })

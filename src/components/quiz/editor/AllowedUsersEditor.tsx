@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Row, Col, Form } from 'react-bootstrap'
+import { Form } from 'react-bootstrap'
 
 const isValidUsername = (str: string) => /^[a-zA-Z0-9]{5,}$/.test(str)
 
@@ -42,34 +42,24 @@ const AllowedUsersEditor = (props: Props) => {
     }
   }
   return (
-    <Row className='mb-4'>
-      <Col>
-        <Row>
-          <Col>
-            <label htmlFor='allowedUsersInput'>Allowed users:</label>
-          </Col>
-        </Row>
-        <Row>
-          <Col>
-            <Form.Control
-              className={!isValid ? ' is-invalid' : ''}
-              type='text'
-              placeholder='User1, User2, ...'
-              name='value'
-              id='allowedUsersInput'
-              value={users}
-              onChange={onChange}
-            />
-            {!isValid ? (
-              <div className='invalid-feedback'>
-                The following usernames are not valid:
-                {' ' + parseInvalidUsers(users).join(', ')}
-              </div>
-            ) : null}
-          </Col>
-        </Row>
-      </Col>
-    </Row>
+    <div className='mb-4'>
+      <label htmlFor='allowedUsersInput'>Allowed users:</label>
+      <Form.Control
+        className={!isValid ? ' is-invalid' : ''}
+        type='text'
+        placeholder='User1, User2, ...'
+        name='value'
+        id='allowedUsersInput'
+        value={users}
+        onChange={onChange}
+      />
+      {!isValid ? (
+        <div className='invalid-feedback'>
+          The following usernames are not valid:
+          {' ' + parseInvalidUsers(users).join(', ')}
+        </div>
+      ) : null}
+    </div>
   )
 }
 

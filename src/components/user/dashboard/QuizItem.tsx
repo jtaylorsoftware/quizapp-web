@@ -55,10 +55,16 @@ const QuizItem = ({
   return (
     <>
       <Row className='mb-1 align-items-center'>
-        <Col className='d-flex align-items-center justify-content-start'>
+        <Col
+          xs={12}
+          sm
+          className='d-flex align-items-center justify-content-start'>
           <h4 className='mb-0'>{title}</h4>
         </Col>
-        <Col className='d-flex align-items-center justify-content-end'>
+        <Col
+          xs={12}
+          sm='auto'
+          className='d-flex flex-wrap align-items-center justify-content-start justify-content-sm-end mt-2 mt-sm-0'>
           <DeleteButton
             text='Delete'
             onClick={() =>
@@ -78,45 +84,33 @@ const QuizItem = ({
           <Button
             variant='info'
             size='sm'
-            className='ms-1'
+            className='ms-1-sm'
             onClick={() => goToQuizEditor()}>
             Edit
           </Button>
           <Button
             variant='primary'
             size='sm'
-            className='ms-1'
+            className='ms-1-sm'
             onClick={() => goToResults()}>
             Results
           </Button>
         </Col>
       </Row>
+      <p className='mb-1'>
+        {questionCount} {questionCount === 1 ? 'Question' : 'Questions'}
+      </p>
+      <p className='mb-1'>
+        {resultsCount} {resultsCount === 1 ? 'Response' : 'Responses'}
+      </p>
+      <p className='mb-1 text-truncate'>
+        Link:{' '}
+        <Link target='_blank' to={linkToQuiz}>
+          {linkToQuiz}
+        </Link>
+      </p>
       <Row>
-        <Col>
-          <p className='mb-1'>
-            {questionCount} {questionCount === 1 ? 'Question' : 'Questions'}
-          </p>
-        </Col>
-      </Row>
-      <Row>
-        <Col>
-          <p className='mb-1'>
-            {resultsCount} {resultsCount === 1 ? 'Response' : 'Responses'}
-          </p>
-        </Col>
-      </Row>
-      <Row>
-        <Col>
-          <p className='mb-1'>
-            Link:{' '}
-            <Link target='_blank' to={linkToQuiz}>
-              {linkToQuiz}
-            </Link>
-          </p>
-        </Col>
-      </Row>
-      <Row>
-        <Col className='d-flex'>
+        <Col xs={12} sm className='d-flex'>
           <small
             data-testid={'created-timestamp'}
             className='text-muted text-start'>
@@ -124,7 +118,10 @@ const QuizItem = ({
           </small>
         </Col>
         {isExpired ? (
-          <Col className='d-flex flex-row-reverse'>
+          <Col
+            xs={12}
+            sm
+            className='d-flex flex-wrap align-items-center justify-content-start justify-content-sm-end'>
             <small className='text-danger text-end'>Expired</small>
           </Col>
         ) : null}

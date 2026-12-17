@@ -1,5 +1,4 @@
 import React from 'react'
-import { Row, Col } from 'react-bootstrap'
 
 export type Props = {
   index: number
@@ -20,13 +19,9 @@ const Answer = ({ index, text, selected, correct }: Props) => {
     border = 'answer--incorrect'
   }
   return (
-    <Row className='mb-2'>
-      <Col>
-        <p className={'answer answer__text py-1 ' + border}>
-          {index + 1}. {text}
-        </p>
-      </Col>
-    </Row>
+    <p className={'answer answer__text py-1 mb-2 ' + border}>
+      {index + 1}. {text}
+    </p>
   )
 }
 
