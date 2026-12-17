@@ -1,6 +1,6 @@
 import * as Quiz from './quiz'
 import * as Results from './results'
-import * as User from './user'
+import * as User from './users'
 
 const API = {
   Quiz,
