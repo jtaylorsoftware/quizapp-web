@@ -19,7 +19,7 @@ export const getAllResults = async <T extends ResultFormat>(
   format: T
 ): Promise<ApiResult<Page<ResultListType<T>[number]>>> => {
   const response = await fetch(
-    `${config.baseUrl}/results?quiz=${quizId}&format=${format}&limit=${MAX_PAGE_LIMIT}`,
+    `${config.baseUrl}/quizzes/${quizId}/results?format=${format}&limit=${MAX_PAGE_LIMIT}`,
     {
       method: 'GET',
       headers: {
@@ -40,7 +40,7 @@ export const getOneResult = async <T extends ResultFormat>(
   format: T
 ): Promise<ApiResult<SingleResultType<T>>> => {
   const response = await fetch(
-    `${config.baseUrl}/results?quiz=${quizId}&user=${userId}&format=${format}`,
+    `${config.baseUrl}/quizzes/${quizId}/results/${userId}?format=${format}`,
     {
       method: 'GET',
       headers: {
@@ -60,7 +60,7 @@ export const uploadResponses = async (
   quizId: string,
   answers: FormResponse[]
 ): Promise<ApiResult<IdResult>> => {
-  const response = await fetch(`${config.baseUrl}/results?quiz=${quizId}`, {
+  const response = await fetch(`${config.baseUrl}/quizzes/${quizId}/results`, {
     method: 'POST',
     headers: {
       'x-auth-token': localStorage.getItem('token') ?? '',

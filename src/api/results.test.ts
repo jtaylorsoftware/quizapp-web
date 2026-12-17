@@ -1,6 +1,6 @@
 import { MAX_PAGE_LIMIT } from 'schemas/common'
 import { config } from './config'
-import { getAllResults, uploadResponses } from './results'
+import { getAllResults, getOneResult, uploadResponses } from './results'
 
 const mockFetch = vi.fn()
 vi.stubGlobal('fetch', mockFetch)
@@ -23,9 +23,35 @@ describe('results API', () => {
     const result = await getAllResults('quizid', 'listing')
 
     expect(mockFetch.mock.calls[0][0]).toBe(
-      `${config.baseUrl}/results?quiz=quizid&format=listing&limit=${MAX_PAGE_LIMIT}`
+      `${config.baseUrl}/quizzes/quizid/results?format=listing&limit=${MAX_PAGE_LIMIT}`
     )
     expect('data' in result && result.data).toEqual(page)
+  })
+
+  it("requests one user's result for a quiz", async () => {
+    mockFetch.mockResolvedValueOnce(json({}))
+
+    await getOneResult('quizid', 'userid', 'full')
+
+    expect(mockFetch.mock.calls[0][0]).toBe(
+      `${config.baseUrl}/quizzes/quizid/results/userid?format=full`
+    )
+  })
+
+  it("posts answers to the quiz's results", async () => {
+    mockFetch.mockResolvedValueOnce(json({ id: 'resultid' }))
+
+    const result = await uploadResponses('quizid', [
+      { type: 'FillIn', answer: 'text' },
+    ])
+
+    const [url, init] = mockFetch.mock.calls[0]
+    expect(url).toBe(`${config.baseUrl}/quizzes/quizid/results`)
+    expect(init.method).toBe('POST')
+    expect(JSON.parse(init.body)).toEqual({
+      answers: [{ type: 'FillIn', answer: 'text' }],
+    })
+    expect('data' in result && result.data).toEqual({ id: 'resultid' })
   })
 
   it('reports the status and errors when the API rejects answers', async () => {
