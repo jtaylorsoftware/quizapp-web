@@ -25,7 +25,7 @@ vi.mock('store/user/thunks')
 const quiz: Quiz = {
   id: 'quizid',
   user: 'userid0',
-  title: '',
+  title: 'My Quiz',
   date: moment().toISOString(),
   isPublic: true,
   allowedUsers: [],
@@ -34,8 +34,8 @@ const quiz: Quiz = {
   showCorrectAnswers: true,
   allowMultipleResponses: false,
   resultsCount: 0,
-  questionCount: 0,
-  questions: [],
+  questionCount: 1,
+  questions: [{ type: 'FillIn', text: 'Question?', correctAnswer: 'Answer' }],
 }
 
 describe('QuizEditor', () => {
@@ -89,7 +89,24 @@ describe('QuizEditor', () => {
     })
   })
 
-  it('shows validation errors if the submission failed', async () => {
+  it('sends the edits for the loaded quiz', async () => {
+    mockUseQuiz.mockReturnValueOnce([mockQuiz, null, false])
+
+    render(<QuizEditor />, { alerts: [] })
+    const user = userEvent.setup()
+    mockFetch.mockResolvedValueOnce(new Response(null, { status: 204 }))
+
+    await user.click(screen.getByText('Confirm Edits'))
+
+    await waitFor(() => expect(mockFetch).toHaveBeenCalled())
+    const [url, init] = mockFetch.mock.calls[0]
+    expect(url).toMatch(/\/quizzes\/quizid\/edit$/)
+    expect(JSON.parse(init.body)).toEqual(
+      expect.objectContaining({ id: 'quizid', title: 'My Quiz' })
+    )
+  })
+
+  it('alerts the user and stays on the editor if the API rejects the edits', async () => {
     mockUseQuiz.mockReturnValueOnce([mockQuiz, null, false])
 
     render(<QuizEditor />)
@@ -97,16 +114,19 @@ describe('QuizEditor', () => {
     mockFetch.mockResolvedValueOnce(
       new Response(JSON.stringify({ errors: [] }), {
         status: 400,
+        headers: { 'Content-Type': 'application/json' },
       })
     )
 
-    const submitBtn = screen.getByText('Confirm Edits')
-    await user.click(submitBtn)
+    await user.click(screen.getByText('Confirm Edits'))
 
-    await waitFor(() => {
-      expect(
-        screen.queryByText(/please enter at least one character/i)
-      ).not.toBeNull()
-    })
+    await waitFor(() =>
+      expect(mockCreateAlert).toHaveBeenCalledWith(
+        expect.objectContaining({ type: 'danger' })
+      )
+    )
+    expect(screen.getByTestId('router-location').textContent).not.toContain(
+      '/dashboard'
+    )
   })
 })

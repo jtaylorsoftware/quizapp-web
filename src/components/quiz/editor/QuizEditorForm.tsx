@@ -14,6 +14,10 @@ import QuestionList from './QuestionList'
 import { useBeforeUnload } from 'hooks'
 
 import { EditorQuiz } from './types'
+import { QuizErrors, validateQuiz } from 'schemas/quiz-editor'
+
+/** Fields whose errors have no display next to their input. */
+const FORM_LEVEL_FIELDS = ['expiration', 'allowedUsers', 'id']
 
 type Props = {
   defaultValue: EditorQuiz
@@ -41,6 +45,19 @@ const QuizEditorForm = ({
   validate,
 }: Props) => {
   const [quiz, setQuiz] = useState<EditorQuiz>(defaultValue)
+  const [errors, setErrors] = useState<QuizErrors | null>(null)
+  const showErrors = validate || errors != null
+  const formErrors = FORM_LEVEL_FIELDS.flatMap(
+    (field) => errors?.fields[field] ?? []
+  )
+
+  const submit = () => {
+    const quizErrors = validateQuiz(quiz, editing ? quiz.id : undefined)
+    setErrors(quizErrors)
+    if (quizErrors == null) {
+      onSubmit(quiz)
+    }
+  }
 
   useBeforeUnload((e) => {
     e.returnValue =
@@ -55,7 +72,7 @@ const QuizEditorForm = ({
             <Col {...colSize} className='quiz-editor__block mx-auto'>
               <TitleEditor
                 defaultValue={quiz.title}
-                validate={validate}
+                validate={showErrors}
                 onChange={(title) => {
                   setQuiz((prev) => {
                     return { ...prev, title }
@@ -142,8 +159,17 @@ const QuizEditorForm = ({
                   })
                 }}
                 editing={editing}
-                validate={validate}
+                validate={showErrors}
               />
+              {formErrors.length > 0 ? (
+                <div className='text-danger mb-4' data-testid='quiz-errors'>
+                  {formErrors.map((message) => (
+                    <p className='mb-1' key={message}>
+                      {message}
+                    </p>
+                  ))}
+                </div>
+              ) : null}
             </Col>
           </Row>
         </Container>
@@ -152,12 +178,7 @@ const QuizEditorForm = ({
         <Button variant='secondary' className='ms-1' onClick={cancelSubmit}>
           Cancel
         </Button>
-        <Button
-          variant='success'
-          className='ms-1'
-          onClick={() => {
-            onSubmit(quiz)
-          }}>
+        <Button variant='success' className='ms-1' onClick={submit}>
           {editing ? 'Confirm Edits' : 'Submit'}
         </Button>
       </Footer>

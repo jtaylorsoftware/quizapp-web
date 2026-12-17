@@ -1,5 +1,5 @@
 import React from 'react'
-import userEvent from '@testing-library/user-event'
+import userEvent, { type UserEvent } from '@testing-library/user-event'
 
 import { render, screen, waitFor } from 'util/test-utils'
 
@@ -55,6 +55,7 @@ describe('QuizCreator', () => {
   it('redirects to /dashboard and creates an alert after successful submit', async () => {
     render(<QuizCreator />, { alerts: [] })
     const user = userEvent.setup()
+    await fillValidQuiz(user)
     mockFetch.mockResolvedValueOnce(
       new Response(JSON.stringify({ id: 'abcdef' }), {
         status: 200,
@@ -75,22 +76,51 @@ describe('QuizCreator', () => {
     })
   })
 
-  it('shows validation errors if the submission failed', async () => {
+  it('shows validation errors without sending an invalid quiz', async () => {
     render(<QuizCreator />)
     const user = userEvent.setup()
+
+    await user.click(screen.getByText('Submit'))
+
+    expect(
+      screen.queryByText(/please enter at least one character/i)
+    ).not.toBeNull()
+    expect(mockFetch).not.toHaveBeenCalled()
+  })
+
+  it('alerts the user and stays on the creator if the API rejects the quiz', async () => {
+    render(<QuizCreator />)
+    const user = userEvent.setup()
+    await fillValidQuiz(user)
     mockFetch.mockResolvedValueOnce(
       new Response(JSON.stringify({ errors: [] }), {
         status: 400,
+        headers: { 'Content-Type': 'application/json' },
       })
     )
 
-    const submitBtn = screen.getByText('Submit')
-    await user.click(submitBtn)
+    await user.click(screen.getByText('Submit'))
 
-    await waitFor(() => {
-      expect(
-        screen.queryByText(/please enter at least one character/i)
-      ).not.toBeNull()
-    })
+    await waitFor(() =>
+      expect(mockCreateAlert).toHaveBeenCalledWith(
+        expect.objectContaining({ type: 'danger' })
+      )
+    )
+    expect(screen.getByTestId('router-location').textContent).not.toContain(
+      '/dashboard'
+    )
   })
 })
+
+/** Fills in a quiz the API accepts: a title and one fill-in question. */
+const fillValidQuiz = async (user: UserEvent) => {
+  await user.type(screen.getByPlaceholderText(/quiz title/i), 'My Quiz')
+  await user.click(await screen.findByRole('button', { expanded: false }))
+  await user.click(await screen.findByTestId('dropdown-FillIn'))
+  await user.click(screen.getByText('Add Question'))
+  await user.type(
+    await screen.findByPlaceholderText(/question prompt/i),
+    'Question?'
+  )
+  await user.type(screen.getByPlaceholderText(/answer text/i), 'Answer')
+}

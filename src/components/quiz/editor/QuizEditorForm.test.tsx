@@ -4,6 +4,7 @@ import userEvent, { type UserEvent } from '@testing-library/user-event'
 import { render, screen } from 'util/test-utils'
 
 import QuizEditorForm from './QuizEditorForm'
+import { EditorQuiz } from './types'
 import moment from 'moment'
 import { QuestionType } from 'api/models'
 
@@ -18,13 +19,26 @@ const mockQuiz = {
   questions: [],
 }
 
+// A quiz the API accepts, so submitting it reaches onSubmit
+const validQuiz = {
+  ...mockQuiz,
+  title: 'My Quiz',
+  questions: [
+    { type: 'FillIn' as const, text: 'Question?', correctAnswer: 'Answer' },
+  ],
+}
+
 describe('QuizEditorForm', () => {
   const mockOnSubmit = vi.fn(() => {})
   const mockCancel = vi.fn(() => {})
-  const renderForm = (editing?: boolean, validate?: boolean) => {
+  const renderForm = (
+    editing?: boolean,
+    validate?: boolean,
+    quiz: EditorQuiz = mockQuiz
+  ) => {
     render(
       <QuizEditorForm
-        defaultValue={mockQuiz}
+        defaultValue={quiz}
         cancelSubmit={mockCancel}
         onSubmit={mockOnSubmit}
         editing={editing ?? false}
@@ -93,7 +107,7 @@ describe('QuizEditorForm', () => {
 
   it('renders isPublic checkbox and updates isPublic state when toggled', async () => {
     const user = userEvent.setup()
-    renderForm()
+    renderForm(false, false, validQuiz)
     const checkbox = screen.getByLabelText(/public/i) as HTMLInputElement
     // uncheck the box, it's checked by default (isPublic is true by default)
     await user.click(checkbox)
@@ -108,7 +122,7 @@ describe('QuizEditorForm', () => {
 
   it('renders publishResults checkbox and updates publishResults state when toggled', async () => {
     const user = userEvent.setup()
-    renderForm()
+    renderForm(false, false, validQuiz)
     const checkbox = screen.getByLabelText(
       /publish results/i
     ) as HTMLInputElement
@@ -125,7 +139,7 @@ describe('QuizEditorForm', () => {
 
   it('renders showCorrectAnswers checkbox and updates showCorrectAnswers state when toggled', async () => {
     const user = userEvent.setup()
-    renderForm()
+    renderForm(false, false, validQuiz)
     const checkbox = screen.getByLabelText(
       /show correct answers/i
     ) as HTMLInputElement
@@ -137,6 +151,49 @@ describe('QuizEditorForm', () => {
     await user.click(screen.getByRole('button', { name: /submit/i }))
     expect(mockOnSubmit).toHaveBeenCalledWith(
       expect.objectContaining({ showCorrectAnswers: false })
+    )
+  })
+
+  it('does not submit a quiz the API would reject and shows its errors', async () => {
+    const user = userEvent.setup()
+    renderForm()
+
+    await user.click(screen.getByRole('button', { name: /submit/i }))
+
+    expect(mockOnSubmit).not.toHaveBeenCalled()
+    expect(
+      screen.queryByText(/please enter at least one character/i)
+    ).not.toBeNull()
+  })
+
+  it('does not submit a new quiz whose expiration has passed and says why', async () => {
+    const user = userEvent.setup()
+    renderForm(false, false, {
+      ...validQuiz,
+      expiration: moment().subtract(1, 'd').toISOString(),
+    })
+
+    await user.click(screen.getByRole('button', { name: /submit/i }))
+
+    expect(mockOnSubmit).not.toHaveBeenCalled()
+    expect(screen.getByTestId('quiz-errors').textContent).toContain(
+      'Expiration must be an ISO-8601 date and time in the future'
+    )
+  })
+
+  it('submits an edited quiz that keeps its past expiration', async () => {
+    const user = userEvent.setup()
+    const expired = {
+      ...validQuiz,
+      id: 'quizid',
+      expiration: moment().subtract(1, 'd').toISOString(),
+    }
+    renderForm(true, false, expired)
+
+    await user.click(screen.getByRole('button', { name: /confirm edits/i }))
+
+    expect(mockOnSubmit).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 'quizid' })
     )
   })
 
