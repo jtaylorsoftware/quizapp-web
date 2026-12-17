@@ -1,7 +1,7 @@
 import React from 'react'
 import { Button, Col, Form, Row } from 'react-bootstrap'
 
-import { MultipleChoiceAnswer as Answer } from 'api/models'
+import { EditorAnswer as Answer } from '../types'
 
 import AnswerText from '../AnswerText'
 

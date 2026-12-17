@@ -27,7 +27,7 @@ import { FormResponse } from 'api/models'
  */
 const QuizAnswerForm = () => {
   const dispatch = useAppDispatch()
-  const userId = useAppSelector((state) => state.user.user?._id)
+  const userId = useAppSelector((state) => state.user.user?.id)
   const navigate = useNavigate()
   const { id: quizId } = useParams<{ id: string }>()
 

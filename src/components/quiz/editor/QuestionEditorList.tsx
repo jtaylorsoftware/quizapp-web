@@ -15,11 +15,11 @@ const QuestionEditorList = ({
     <>
       {questions.map((question, index) => {
         let key: string
-        if (question._id) {
-          key = question._id
+        if (question.id) {
+          key = question.id
         } else {
           key = uuid()
-          question._id = key
+          question.id = key
         }
         return (
           <div key={key}>

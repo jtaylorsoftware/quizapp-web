@@ -38,7 +38,7 @@ const ScoredQuiz = ({ quiz, result }: { quiz: QuizForm; result: Result }) => {
       </Row>
       <ScoredQuestionList
         questions={quiz!.questions}
-        results={result!.answers}
+        results={result!.answers ?? []}
       />
     </>
   )

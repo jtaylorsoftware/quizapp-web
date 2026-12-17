@@ -23,7 +23,7 @@ type Props = {
  * Displays the short info listing for a Quiz
  */
 const QuizItem = ({
-  quiz: { _id: id, title, expiration, date, questionCount, resultsCount },
+  quiz: { id, title, expiration, date, questionCount, resultsCount },
 }: Props) => {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()

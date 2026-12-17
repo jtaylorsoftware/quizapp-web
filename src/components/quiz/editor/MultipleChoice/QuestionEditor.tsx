@@ -10,7 +10,7 @@ import CorrectAnswerDisplay from './CorrectAnswerDisplay'
 import AnswerEditor from './AnswerEditor'
 
 import clone from 'clone'
-import { MultipleChoiceQuestion, Question } from 'api/models'
+import { EditorMultipleChoiceQuestion, EditorQuestion } from '../types'
 import QuestionText from '../QuestionText'
 
 type Props = {
@@ -18,8 +18,8 @@ type Props = {
   label: string
   editing: boolean
   validate: boolean
-  value: MultipleChoiceQuestion
-  onChange: (question: Question) => void
+  value: EditorMultipleChoiceQuestion
+  onChange: (question: EditorQuestion) => void
 }
 
 const QuestionEditor = ({
@@ -57,11 +57,11 @@ const QuestionEditor = ({
       ) : null}
       {value.answers.map((answer, answerIndex) => {
         let key: string
-        if (answer._id) {
-          key = answer._id
+        if (answer.id) {
+          key = answer.id
         } else {
           key = uuid()
-          answer._id = key
+          answer.id = key
         }
 
         return (

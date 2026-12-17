@@ -63,7 +63,7 @@ describe('Navbar', () => {
       user: {
         loading: false,
         user: {
-          _id: '',
+          id: '',
           date: '',
           username: '',
           email: '',
@@ -91,7 +91,7 @@ describe('Navbar', () => {
       user: {
         loading: false,
         user: {
-          _id: '',
+          id: '',
           date: '',
           username: '',
           email: '',

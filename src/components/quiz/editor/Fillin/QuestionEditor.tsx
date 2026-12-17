@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { FillInQuestion, Question } from 'api/models'
+import { EditorFillInQuestion, EditorQuestion } from '../types'
 import Icon from '@mdi/react'
 import { mdiAlertCircle } from '@mdi/js'
 import { Col, Form, Row } from 'react-bootstrap'
@@ -10,8 +10,8 @@ type Props = {
   label: string
   editing: boolean
   validate: boolean
-  value: FillInQuestion
-  onChange: (question: Question) => void
+  value: EditorFillInQuestion
+  onChange: (question: EditorQuestion) => void
 }
 
 const QuestionEditor = ({

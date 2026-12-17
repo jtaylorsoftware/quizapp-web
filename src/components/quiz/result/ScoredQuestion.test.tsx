@@ -20,7 +20,7 @@ describe('ScoredQuestion', () => {
   let mockResult: ResultAnswer
   beforeEach(() => {
     mockQuestion = clone(scoredQuiz.questions[0])
-    mockResult = clone(result.answers[0])
+    mockResult = clone(result.answers![0])
   })
   it('renders the question text', () => {
     render(

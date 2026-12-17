@@ -13,12 +13,12 @@ import QuestionList from './QuestionList'
 
 import { useBeforeUnload } from 'hooks'
 
-import { Quiz } from 'api/models'
+import { EditorQuiz } from './types'
 
 type Props = {
-  defaultValue: Quiz
+  defaultValue: EditorQuiz
   cancelSubmit: () => void
-  onSubmit: (quiz: Quiz) => void
+  onSubmit: (quiz: EditorQuiz) => void
   editing: boolean
   validate: boolean
 }
@@ -40,7 +40,7 @@ const QuizEditorForm = ({
   editing,
   validate,
 }: Props) => {
-  const [quiz, setQuiz] = useState<Quiz>(defaultValue)
+  const [quiz, setQuiz] = useState<EditorQuiz>(defaultValue)
 
   useBeforeUnload((e) => {
     e.returnValue =

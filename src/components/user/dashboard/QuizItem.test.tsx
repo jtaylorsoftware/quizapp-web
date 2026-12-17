@@ -40,7 +40,7 @@ describe('QuizItem', () => {
   it('renders the quiz link', () => {
     const quiz = mockState[0]
     render(<QuizItem quiz={quiz} />)
-    expect(screen.getByText(`/quizzes/${quiz._id}`)).not.toBeNull()
+    expect(screen.getByText(`/quizzes/${quiz.id}`)).not.toBeNull()
   })
 
   it('renders the quiz created date timestamp', () => {
@@ -74,7 +74,7 @@ describe('QuizItem', () => {
     await user.click(editBtn)
 
     expect(screen.getByTestId('router-location').textContent).toContain(
-      `/quizzes/${mockState[0]._id}/edit`
+      `/quizzes/${mockState[0].id}/edit`
     )
   })
 

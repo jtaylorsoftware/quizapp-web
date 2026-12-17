@@ -30,7 +30,7 @@ export const user: UserState = {
   loading: false,
   error: null,
   user: {
-    _id: userid(0),
+    id: userid(0),
     date: now,
     username: username(0),
     email: 'email@email.com',
@@ -41,7 +41,7 @@ export const user: UserState = {
 }
 
 export const quiz: QuizForm = {
-  _id: quizid(0),
+  id: quizid(0),
   date: now,
   user: username(0),
   title: 'quiz0',
@@ -57,7 +57,7 @@ export const quiz: QuizForm = {
 }
 
 export const scoredQuiz: Quiz = {
-  _id: quizid(0),
+  id: quizid(0),
   date: now,
   user: username(0),
   title: 'quiz0',
@@ -66,6 +66,9 @@ export const scoredQuiz: Quiz = {
   showCorrectAnswers: true,
   allowedUsers: [],
   isPublic: true,
+  allowMultipleResponses: false,
+  resultsCount: 1,
+  questionCount: 1,
   questions: [
     {
       type: 'MultipleChoice',
@@ -78,10 +81,11 @@ export const scoredQuiz: Quiz = {
 
 export const quizResults: ResultListing[] = [
   {
-    _id: resultid(0),
+    id: resultid(0),
     date: now,
     user: userid(1),
     quiz: quizid(0),
+    quizOwner: userid(0),
     quizTitle: 'quiz0',
     ownerUsername: username(0),
     score: 0,
@@ -90,10 +94,11 @@ export const quizResults: ResultListing[] = [
 ]
 
 export const result: Result = {
-  _id: resultid(0),
+  id: resultid(0),
   date: now,
   user: userid(1),
   quiz: quizid(0),
+  quizOwner: userid(0),
   answers: [
     { type: 'MultipleChoice', choice: 0, isCorrect: false, correctAnswer: 1 },
   ],
@@ -105,12 +110,16 @@ export const result: Result = {
 
 export const quizzes: QuizListing[] = [
   {
-    _id: quizid(0),
+    id: quizid(0),
+    user: userid(0),
     title: 'quiz0',
     date: now,
     expiration: expiration,
     questionCount: 1,
     resultsCount: 1,
     isPublic: true,
+    showCorrectAnswers: true,
+    allowMultipleResponses: false,
+    publishResults: true,
   },
 ]

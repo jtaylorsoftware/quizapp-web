@@ -14,7 +14,7 @@ describe('ScoredQuestionList', () => {
   let mockResults: ResultAnswer[]
   beforeEach(() => {
     mockQuestions = clone(quiz.questions)
-    mockResults = clone(result.answers)
+    mockResults = clone(result.answers!)
   })
 
   it('renders a ScoredQuestion for each given questions and results', () => {

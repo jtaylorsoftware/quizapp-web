@@ -3,7 +3,8 @@ import { Col, Row } from 'react-bootstrap'
 
 import Icon from '@mdi/react'
 import { mdiAlertCircle } from '@mdi/js'
-import { Question, QuestionType } from 'api/models'
+import { QuestionType } from 'api/models'
+import { EditorQuestion } from './types'
 import QuestionTypeDropdownButton from './QuestionTypeDropdownButton'
 import QuestionEditorList from './QuestionEditorList'
 import AddQuestionButton from './AddQuestionButton'
@@ -11,10 +12,10 @@ import AddQuestionButton from './AddQuestionButton'
 export type Props = {
   editing: boolean
   validate: boolean
-  questions: Question[]
-  onAdd: (question: Question) => void
+  questions: EditorQuestion[]
+  onAdd: (question: EditorQuestion) => void
   onRemove: (index: number) => void
-  onChange: (index: number, question: Question) => void
+  onChange: (index: number, question: EditorQuestion) => void
 }
 
 export const displayQuestionType = {
@@ -48,7 +49,7 @@ const QuestionList = ({
     )
 
   const addEmptyQuestion = () => {
-    let question: Question
+    let question: EditorQuestion
     if (questionType === 'FillIn') {
       question = {
         type: questionType,

@@ -23,7 +23,8 @@ vi.mock('store/alerts/thunks')
 vi.mock('store/user/thunks')
 
 const quiz: Quiz = {
-  _id: 'quizid',
+  id: 'quizid',
+  user: 'userid0',
   title: '',
   date: moment().toISOString(),
   isPublic: true,
@@ -31,6 +32,9 @@ const quiz: Quiz = {
   expiration: moment().add(1, 'd').toISOString(),
   publishResults: true,
   showCorrectAnswers: true,
+  allowMultipleResponses: false,
+  resultsCount: 0,
+  questionCount: 0,
   questions: [],
 }
 

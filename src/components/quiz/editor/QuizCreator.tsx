@@ -8,7 +8,7 @@ import { useAppDispatch, useBeforeUnload } from 'hooks'
 import { createAlert } from 'store/alerts/thunks'
 import { loadUser } from 'store/user/thunks'
 
-import { Quiz } from 'api/models'
+import { EditorQuiz } from './types'
 import { Failure, isSuccess } from 'api/api-result'
 
 import QuizEditorForm from './QuizEditorForm'
@@ -20,11 +20,10 @@ const QuizCreator = () => {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
 
-  const defaultQuiz = {
+  const defaultQuiz: EditorQuiz = {
     title: '',
     isPublic: true,
     allowedUsers: [],
-    date: moment().toISOString(),
     expiration: moment().add(1, 'd').toISOString(),
     publishResults: true,
     showCorrectAnswers: true,
@@ -41,7 +40,7 @@ const QuizCreator = () => {
     navigate('/dashboard')
   }
 
-  const submitQuiz = (quiz: Quiz) => {
+  const submitQuiz = (quiz: EditorQuiz) => {
     API.Quiz.uploadQuiz(quiz).then((result) => {
       if (!isSuccess(result)) {
         setSubmitError(result)

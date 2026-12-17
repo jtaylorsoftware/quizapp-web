@@ -4,15 +4,19 @@ import { Row, Col } from 'react-bootstrap'
 import MultipleChoiceEditor from './MultipleChoice/QuestionEditor'
 import FillInEditor from './Fillin/QuestionEditor'
 
-import { FillInQuestion, MultipleChoiceQuestion, Question } from 'api/models'
+import {
+  EditorFillInQuestion,
+  EditorMultipleChoiceQuestion,
+  EditorQuestion,
+} from './types'
 
 type Props = {
   id: string
   label: string
   editing: boolean
   validate: boolean
-  value: Question
-  onChange: (question: Question) => void
+  value: EditorQuestion
+  onChange: (question: EditorQuestion) => void
   onRemove: () => void
 }
 
@@ -21,11 +25,11 @@ const QuestionBody = (props: Props) => {
   const { type } = question
 
   if (type === 'FillIn') {
-    return <FillInEditor value={question as FillInQuestion} {...rest} />
+    return <FillInEditor value={question as EditorFillInQuestion} {...rest} />
   } else {
     return (
       <MultipleChoiceEditor
-        value={question as MultipleChoiceQuestion}
+        value={question as EditorMultipleChoiceQuestion}
         {...rest}
       />
     )

@@ -1,4 +1,11 @@
-import { ID, IdResult, Quiz, QuizFormat, QuizType } from './models'
+import {
+  CreateQuizRequest,
+  EditQuizRequest,
+  ID,
+  IdResult,
+  QuizFormat,
+  QuizType,
+} from './models'
 import { ApiResult, checkResponse, parseResponse } from './api-result'
 import { config } from './config'
 
@@ -25,7 +32,9 @@ export const getQuiz = async <T extends QuizFormat>(
 /**
  * Uploads a new Quiz, returning the id of the created Quiz.
  */
-export const uploadQuiz = async (quiz: Quiz): Promise<ApiResult<IdResult>> => {
+export const uploadQuiz = async (
+  quiz: CreateQuizRequest
+): Promise<ApiResult<IdResult>> => {
   const response = await fetch(`${config.baseUrl}/quizzes/`, {
     method: 'POST',
     headers: {
@@ -41,8 +50,10 @@ export const uploadQuiz = async (quiz: Quiz): Promise<ApiResult<IdResult>> => {
 /**
  * Uploads edits to a Quiz.
  */
-export const editQuiz = async (quiz: Quiz): Promise<ApiResult<void>> => {
-  const response = await fetch(`${config.baseUrl}/quizzes/${quiz._id!}/edit`, {
+export const editQuiz = async (
+  quiz: EditQuizRequest
+): Promise<ApiResult<void>> => {
+  const response = await fetch(`${config.baseUrl}/quizzes/${quiz.id}/edit`, {
     method: 'PUT',
     headers: {
       'x-auth-token': localStorage.getItem('token') ?? '',

@@ -13,7 +13,7 @@ import { createAlert } from 'store/alerts/thunks'
 import { loadUser } from 'store/user/thunks'
 import { useAppDispatch } from 'hooks'
 
-import { Quiz } from 'api/models'
+import { EditorQuiz } from './types'
 import QuizEditorForm from './QuizEditorForm'
 
 /**
@@ -36,8 +36,8 @@ const QuizEditor = () => {
     navigate('/dashboard')
   }
 
-  const submitQuiz = (quiz: Quiz) => {
-    API.Quiz.editQuiz(quiz).then((result) => {
+  const submitQuiz = (quiz: EditorQuiz) => {
+    API.Quiz.editQuiz({ ...quiz, id: userQuiz!.id }).then((result) => {
       if (!isSuccess(result)) {
         setSubmitError(result)
         dispatch(

@@ -19,7 +19,8 @@ describe('QuizResultList', () => {
   const mockUseQuiz = vi.mocked(useQuiz)
   const mockUseResultList = vi.mocked(useResultList)
   const mockQuiz: Quiz = {
-    _id: 'quizid0',
+    id: 'quizid0',
+    user: 'userid0',
     title: 'My Quiz',
     date: moment().toISOString(),
     isPublic: true,
@@ -27,14 +28,18 @@ describe('QuizResultList', () => {
     expiration: moment().add(1, 'd').toISOString(),
     publishResults: true,
     showCorrectAnswers: true,
+    allowMultipleResponses: false,
+    resultsCount: 0,
+    questionCount: 0,
     questions: [],
   }
   const mockResults: ResultListing[] = [
     {
-      _id: 'resultid0',
+      id: 'resultid0',
       date: moment().toISOString(),
       user: 'userid1',
       quiz: 'quizid0',
+      quizOwner: 'userid0',
       quizTitle: 'quiz0',
       ownerUsername: 'username0',
       score: 0,
