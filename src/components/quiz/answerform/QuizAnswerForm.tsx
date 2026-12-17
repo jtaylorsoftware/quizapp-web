@@ -19,7 +19,7 @@ import { isDateInPast } from 'util/date'
 import { useQuiz, useSingleResult } from 'hooks'
 import API from 'api'
 import { ResponseValue } from './onanswerchanged'
-import { Failure, isSuccess } from 'api/result'
+import { Failure, isSuccess } from 'api/api-result'
 import { FormResponse } from 'api/models'
 
 /**

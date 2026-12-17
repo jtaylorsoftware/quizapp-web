@@ -2,7 +2,7 @@ import { QuizFormat, QuizType } from 'api/models'
 import API from 'api'
 import { useState } from 'react'
 import { useMountedEffect } from './useMountedEffect'
-import { Failure, isSuccess } from 'api/result'
+import { Failure, isSuccess } from 'api/api-result'
 
 export const useQuiz = <T extends QuizFormat>(
   id: string,

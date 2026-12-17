@@ -4,7 +4,7 @@ import { FormQuestion } from 'api/models'
 
 import Question from './Question'
 import { OnAnswerChanged } from './onanswerchanged'
-import { Failure } from 'api/result'
+import { Failure } from 'api/api-result'
 
 type Props = {
   /**

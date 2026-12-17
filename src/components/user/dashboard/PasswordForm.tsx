@@ -2,7 +2,7 @@ import React, { useCallback, useState } from 'react'
 import { Button, Col, Form, Row } from 'react-bootstrap'
 
 import { useConfirmModal } from 'hooks'
-import { Failure } from 'api/result'
+import { Failure } from 'api/api-result'
 
 type Props = {
   changePassword: (password: string) => Promise<Failure | null>

@@ -1,6 +1,6 @@
 import API from 'api'
 import { ID } from 'api/models'
-import { Failure, isSuccess } from 'api/result'
+import { Failure, isSuccess } from 'api/api-result'
 import { createAlert } from '../alerts/thunks'
 import { clearAuth } from '../auth/thunks'
 import { Thunk } from '../store'

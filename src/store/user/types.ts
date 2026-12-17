@@ -1,5 +1,5 @@
 import { User } from 'api/models'
-import { Failure } from 'api/result'
+import { Failure } from 'api/api-result'
 
 export type UserError = Failure
 

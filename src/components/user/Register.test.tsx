@@ -12,7 +12,7 @@ import { RootState } from 'store/store'
 
 import Register from './Register'
 import { UserRegistration } from 'api/models'
-import { Failure } from 'api/result'
+import { Failure } from 'api/api-result'
 
 const fillValidRegistrationForm = async (
   user: ReturnType<typeof userEvent.setup>

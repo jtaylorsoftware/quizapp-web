@@ -9,7 +9,7 @@ import { createAlert } from 'store/alerts/thunks'
 import { loadUser } from 'store/user/thunks'
 
 import { Quiz } from 'api/models'
-import { Failure, isSuccess } from 'api/result'
+import { Failure, isSuccess } from 'api/api-result'
 
 import QuizEditorForm from './QuizEditorForm'
 

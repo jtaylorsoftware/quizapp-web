@@ -1,6 +1,6 @@
 import { ResultFormat, SingleResultType, ResultListType } from 'api/models'
 import API from 'api'
-import { Failure, isSuccess } from 'api/result'
+import { Failure, isSuccess } from 'api/api-result'
 
 import { useState } from 'react'
 import { useMountedEffect } from './useMountedEffect'

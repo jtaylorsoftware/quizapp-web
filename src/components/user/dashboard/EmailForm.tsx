@@ -2,7 +2,7 @@ import React, { useCallback, useState } from 'react'
 
 import { useConfirmModal } from 'hooks'
 import { Button, Col, Form, Row } from 'react-bootstrap'
-import { Failure } from 'api/result'
+import { Failure } from 'api/api-result'
 
 type Props = {
   defaultValue: string

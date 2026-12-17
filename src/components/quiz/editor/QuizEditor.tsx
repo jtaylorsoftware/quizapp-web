@@ -6,7 +6,7 @@ import ErrorPage from 'components/errors/ErrorPage'
 import Spinner from 'components/common/Spinner'
 
 import API from 'api'
-import { Failure, isSuccess } from 'api/result'
+import { Failure, isSuccess } from 'api/api-result'
 
 import { useQuiz, useBeforeUnload } from 'hooks'
 import { createAlert } from 'store/alerts/thunks'

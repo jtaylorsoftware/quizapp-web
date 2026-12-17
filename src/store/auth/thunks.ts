@@ -1,6 +1,6 @@
 import API from 'api'
 import { UserLogin, UserRegistration } from 'api/models'
-import { Failure, isSuccess } from 'api/result'
+import { Failure, isSuccess } from 'api/api-result'
 import { createAlert } from '../alerts/thunks'
 import { Thunk } from '../store'
 import { loadUser } from '../user/thunks'

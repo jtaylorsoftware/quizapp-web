@@ -1,5 +1,5 @@
 import { ID, IdResult, Quiz, QuizFormat, QuizType } from './models'
-import { ApiResult, checkResponse, parseResponse } from './result'
+import { ApiResult, checkResponse, parseResponse } from './api-result'
 import { config } from './config'
 
 /**

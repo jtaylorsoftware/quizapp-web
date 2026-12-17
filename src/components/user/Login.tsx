@@ -4,7 +4,7 @@ import { Button, Col, Container, Form, Row } from 'react-bootstrap'
 import { Navigate, Link, useLocation } from 'react-router-dom'
 
 import { login } from 'store/auth/thunks'
-import { Failure } from 'api/result'
+import { Failure } from 'api/api-result'
 import { useAppDispatch, useAppSelector } from 'hooks'
 
 const colSize = {

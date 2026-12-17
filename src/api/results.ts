@@ -1,4 +1,4 @@
-import { ApiResult, parseResponse } from './result'
+import { ApiResult, parseResponse } from './api-result'
 import {
   ResultFormat,
   SingleResultType,

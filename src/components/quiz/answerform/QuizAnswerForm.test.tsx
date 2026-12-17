@@ -17,7 +17,7 @@ import API from 'api'
 import { user, quiz, result } from 'mocks/state'
 
 import QuizAnswerForm from './QuizAnswerForm'
-import { Failure, Success } from 'api/result'
+import { Failure, Success } from 'api/api-result'
 
 describe('QuizAnswerForm', () => {
   const mockUseQuiz = vi.mocked(useQuiz)

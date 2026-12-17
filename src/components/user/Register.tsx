@@ -5,7 +5,7 @@ import { Navigate, Link } from 'react-router-dom'
 
 import { register } from 'store/auth/thunks'
 import { UserRole } from 'api/models'
-import { Failure } from 'api/result'
+import { Failure } from 'api/api-result'
 import { useAppDispatch, useAppSelector } from 'hooks'
 
 type FormError = {

@@ -2,7 +2,7 @@ import API from 'api'
 import { ResultListType, QuizListType, User } from 'api/models'
 import { useState } from 'react'
 import { useMountedEffect } from 'hooks'
-import { Failure, isSuccess } from 'api/result'
+import { Failure, isSuccess } from 'api/api-result'
 
 type LoadingData<T> = {
   loading: boolean

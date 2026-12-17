@@ -1,4 +1,4 @@
-import { ApiResult, checkResponse, parseResponse } from './result'
+import { ApiResult, checkResponse, parseResponse } from './api-result'
 import {
   JWT,
   QuizListType,
