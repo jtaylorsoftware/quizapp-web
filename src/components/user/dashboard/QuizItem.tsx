@@ -32,8 +32,8 @@ const QuizItem = ({
     navigate(`/quizzes/${id}/edit`)
   }
 
-  const goToQuiz = () => {
-    navigate(`/quizzes/${id}`)
+  const goToResults = () => {
+    navigate(`/quizzes/${id}/results`)
   }
 
   const [isExpired, setIsExpired] = useState(false)
@@ -46,7 +46,7 @@ const QuizItem = ({
     setIsExpired(isDateInPast(expiration))
   }, [expiration, date])
 
-  const linkToQuiz = `/quizzes/${id}`
+  const linkToQuiz = `/quizzes/${id}/form`
   return (
     <>
       <Row className='mb-1 align-items-center'>
@@ -75,7 +75,7 @@ const QuizItem = ({
             variant='primary'
             size='sm'
             className='ms-1'
-            onClick={() => goToQuiz()}>
+            onClick={() => goToResults()}>
             Results
           </Button>
         </Col>

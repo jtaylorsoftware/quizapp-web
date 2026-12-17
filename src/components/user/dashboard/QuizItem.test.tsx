@@ -37,10 +37,10 @@ describe('QuizItem', () => {
     expect(screen.queryByText(`${quiz.resultsCount} Response`)).not.toBeNull()
   })
 
-  it('renders the quiz link', () => {
+  it("renders a link to the quiz's answer form", () => {
     const quiz = mockState[0]
     render(<QuizItem quiz={quiz} />)
-    expect(screen.getByText(`/quizzes/${quiz.id}`)).not.toBeNull()
+    expect(screen.getByText(`/quizzes/${quiz.id}/form`)).not.toBeNull()
   })
 
   it('renders the quiz created date timestamp', () => {
@@ -75,6 +75,17 @@ describe('QuizItem', () => {
 
     expect(screen.getByTestId('router-location').textContent).toContain(
       `/quizzes/${mockState[0].id}/edit`
+    )
+  })
+
+  it("redirects to the quiz's results list when the results button is clicked", async () => {
+    render(<QuizItem quiz={mockState[0]} />)
+    const user = userEvent.setup()
+
+    await user.click(screen.getByText('Results'))
+
+    expect(screen.getByTestId('router-location').textContent).toContain(
+      `/quizzes/${mockState[0].id}/results`
     )
   })
 

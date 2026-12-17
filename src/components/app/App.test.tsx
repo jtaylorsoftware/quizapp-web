@@ -10,6 +10,8 @@ vi.mock('hooks', async (importOriginal) => {
   return {
     ...actual,
     useQuiz: vi.fn(() => [clone(scoredQuiz), null, false]),
+    useResultList: vi.fn(() => [[], null, false]),
+    useSingleResult: vi.fn(() => [null, null, false]),
   }
 })
 import * as state from 'mocks/state'
@@ -98,5 +100,40 @@ describe('App', () => {
     expect(
       screen.queryByText(/You are not authorized to view this resource./i)
     ).toBeNull()
+  })
+
+  it('renders the quiz answer form on /quizzes/:id/form', () => {
+    mockState.auth!.token = 'token'
+    mockState.auth!.isAuthenticated = true
+    mockState.user!.user!.role = 'student'
+
+    render(<App />, mockState, '/quizzes/quiz-id-0/form')
+
+    expect(screen.queryByTestId('quiz-answer-form')).not.toBeNull()
+  })
+
+  it('renders the quiz results list for teacher on /quizzes/:id/results', () => {
+    mockState.auth!.token = 'token'
+    mockState.auth!.isAuthenticated = true
+    mockState.user!.user!.role = 'teacher'
+
+    render(<App />, mockState, '/quizzes/quiz-id-0/results')
+
+    expect(screen.queryByText(/Results for quiz/i)).not.toBeNull()
+  })
+
+  it('renders a 403 page for student on /quizzes/:id/results while keeping route path', () => {
+    mockState.auth!.token = 'token'
+    mockState.auth!.isAuthenticated = true
+    mockState.user!.user!.role = 'student'
+
+    render(<App />, mockState, '/quizzes/quiz-id-0/results')
+
+    expect(
+      screen.queryByText(/You are not authorized to view this resource./i)
+    ).not.toBeNull()
+    expect(screen.getByTestId('router-location').textContent).toContain(
+      '/quizzes/quiz-id-0/results'
+    )
   })
 })

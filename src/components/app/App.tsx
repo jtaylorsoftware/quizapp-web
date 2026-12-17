@@ -7,7 +7,8 @@ import Login from 'components/user/Login'
 import QuizEditor from 'components/quiz/editor/QuizEditor'
 import Dashboard from 'components/user/dashboard/Dashboard'
 import QuizResult from 'components/quiz/result/QuizResult'
-import QuizRoute from 'components/routing/QuizRoute'
+import QuizResultList from 'components/quiz/result/QuizResultList'
+import QuizAnswerForm from 'components/quiz/answerform/QuizAnswerForm'
 import QuizCreator from 'components/quiz/editor/QuizCreator'
 import ErrorPage from 'components/errors/ErrorPage'
 
@@ -55,10 +56,20 @@ const App = () => {
           }
         />
         <Route
-          path='/quizzes/:id'
+          path='/quizzes/:id/form'
           element={
             <RequireAuth redirectTo={'/login'}>
-              <QuizRoute />
+              <QuizAnswerForm />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path='/quizzes/:id/results'
+          element={
+            <RequireAuth redirectTo={'/login'}>
+              <RequireRole allowedRoles={['teacher']}>
+                <QuizResultList />
+              </RequireRole>
             </RequireAuth>
           }
         />
