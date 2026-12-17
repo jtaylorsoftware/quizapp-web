@@ -1,5 +1,5 @@
 import React from 'react'
-import { Row, Col, Button } from 'react-bootstrap'
+import { Button, Stack } from 'react-bootstrap'
 
 import Icon from '@mdi/react'
 import { mdiAlertCircle } from '@mdi/js'
@@ -31,7 +31,7 @@ const QuestionEditor = ({
   onChange,
 }: Props) => {
   return (
-    <div>
+    <div className='my-2'>
       <label className='d-flex align-items-center' htmlFor={id}>
         {label}
         {validate && value.answers.length < 2 ? (
@@ -100,29 +100,27 @@ const QuestionEditor = ({
           />
         )
       })}
-      <Row className='mt-2'>
-        <Col className='d-flex align-items-center justify-content-start'>
-          <Button
-            variant='outline-secondary'
-            size='sm'
-            className='me-2'
-            onClick={() => {
-              const updatedQuestion = {
-                ...value,
-                answers: [
-                  ...value.answers,
-                  {
-                    text: '',
-                  },
-                ],
-              }
-              onChange(updatedQuestion)
-            }}
-            disabled={editing}>
-            Add Answer
-          </Button>
-        </Col>
-      </Row>
+      <Stack className='mt-2'>
+        <Button
+          variant='outline-secondary'
+          size='sm'
+          className='align-self-start me-2'
+          onClick={() => {
+            const updatedQuestion = {
+              ...value,
+              answers: [
+                ...value.answers,
+                {
+                  text: '',
+                },
+              ],
+            }
+            onChange(updatedQuestion)
+          }}
+          disabled={editing}>
+          Add Answer
+        </Button>
+      </Stack>
     </div>
   )
 }

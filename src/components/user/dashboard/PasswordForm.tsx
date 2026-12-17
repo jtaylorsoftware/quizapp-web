@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react'
-import { Button, Col, Form, Row } from 'react-bootstrap'
+import { Button, Form, Stack } from 'react-bootstrap'
 
 import { useConfirmModal } from 'hooks'
 import { Failure } from 'api/result'
@@ -73,64 +73,48 @@ const PasswordForm = ({ changePassword }: Props) => {
   return (
     <>
       {!isOpen ? (
-        <Row className='my-2'>
-          <Col>
-            <Button variant='info' size='sm' onClick={openForm}>
-              Change Password
-            </Button>
-          </Col>
-        </Row>
+        <Button
+          variant='info'
+          size='sm'
+          className='align-self-start'
+          onClick={openForm}>
+          Change Password
+        </Button>
       ) : (
         <Form onSubmit={handleSubmit}>
-          <Row>
-            <Col>
-              <Row className='my-2'>
-                <Col>
-                  <Form.Control
-                    className={formError ? ' is-invalid' : ''}
-                    type='password'
-                    placeholder='New password'
-                    name='password'
-                    value={password}
-                    onChange={handleChange}
-                    minLength={8}
-                    maxLength={20}
-                  />
-                </Col>
-              </Row>
-              <Row className='my-2'>
-                <Col>
-                  <Form.Control
-                    className={formError ? ' is-invalid' : ''}
-                    type='password'
-                    placeholder='Confirm new password'
-                    name='confirmPassword'
-                    value={confirmPassword}
-                    onChange={handleChange}
-                    minLength={8}
-                    maxLength={20}
-                  />
-                  {formError ? (
-                    <div className='invalid-feedback'>{formError}</div>
-                  ) : null}
-                </Col>
-              </Row>
-              <Row className='my-2'>
-                <Col>
-                  <Button variant='secondary' size='sm' onClick={closeForm}>
-                    Cancel
-                  </Button>
-                </Col>
-              </Row>
-              <Row className='my-2'>
-                <Col>
-                  <Button type='submit' variant='primary' size='sm'>
-                    Change
-                  </Button>
-                </Col>
-              </Row>
-            </Col>
-          </Row>
+          <Stack gap={2}>
+            <Form.Control
+              className={formError ? ' is-invalid' : ''}
+              type='password'
+              placeholder='New password'
+              name='password'
+              value={password}
+              onChange={handleChange}
+              minLength={8}
+              maxLength={20}
+            />
+            <Form.Control
+              className={formError ? ' is-invalid' : ''}
+              type='password'
+              placeholder='Confirm new password'
+              name='confirmPassword'
+              value={confirmPassword}
+              onChange={handleChange}
+              minLength={8}
+              maxLength={20}
+            />
+            {formError ? (
+              <div className='invalid-feedback'>{formError}</div>
+            ) : null}
+            <Stack direction='horizontal' gap={2}>
+              <Button variant='secondary' size='sm' onClick={closeForm}>
+                Cancel
+              </Button>
+              <Button type='submit' variant='primary' size='sm'>
+                Change
+              </Button>
+            </Stack>
+          </Stack>
         </Form>
       )}
       {Modal}

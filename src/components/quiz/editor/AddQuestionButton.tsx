@@ -8,16 +8,14 @@ export type AddQuestionButtonProps = {
 
 const AddQuestionButton = ({ onClick, disabled }: AddQuestionButtonProps) => {
   return (
-    <>
-      <Button
-        size='sm'
-        variant='primary'
-        className='ms-1'
-        onClick={onClick}
-        disabled={disabled}>
-        Add Question
-      </Button>
-    </>
+    <Button
+      size='sm'
+      variant='primary'
+      className='ms-1'
+      onClick={onClick}
+      disabled={disabled}>
+      Add Question
+    </Button>
   )
 }
 

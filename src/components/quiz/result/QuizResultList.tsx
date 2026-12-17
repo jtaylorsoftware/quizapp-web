@@ -1,6 +1,6 @@
 import React from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { Button, Col, Container, ListGroup, Row } from 'react-bootstrap'
+import { Button, Col, Container, ListGroup, Row, Stack } from 'react-bootstrap'
 
 import Footer from 'components/quiz/common/Footer'
 import Spinner from 'components/common/Spinner'
@@ -62,35 +62,22 @@ const QuizResultList = () => {
         <Container fluid className='quiz-results'>
           <Row>
             <Col {...colSize} className='quiz-results__block mx-auto'>
-              <Row className='mb-2 align-items-center'>
-                <Col>
-                  <h3 className='mb-0'>Results for quiz "{quiz!.title}":</h3>
-                </Col>
-              </Row>
-
-              <Row className='mb-2'>
-                <Col>
-                  {results!.length === 0 ? (
-                    <Row className='mb-1 align-items-center'>
-                      <Col>
-                        <h6 className='mb-0'>
-                          Nobody has responded to this quiz!
-                        </h6>
-                      </Col>
-                    </Row>
-                  ) : (
-                    <ListGroup className='w-100'>
-                      {results!.map((result, index) => {
-                        return (
-                          <ListGroup.Item key={index}>
-                            <ResultItem result={result} />
-                          </ListGroup.Item>
-                        )
-                      })}
-                    </ListGroup>
-                  )}
-                </Col>
-              </Row>
+              <h3 className='mb-2'>Results for quiz "{quiz!.title}":</h3>
+              <div className='mb-2'>
+                {results!.length === 0 ? (
+                  <h6 className='mb-1'>Nobody has responded to this quiz!</h6>
+                ) : (
+                  <ListGroup className='w-100'>
+                    {results!.map((result, index) => {
+                      return (
+                        <ListGroup.Item key={index}>
+                          <ResultItem result={result} />
+                        </ListGroup.Item>
+                      )
+                    })}
+                  </ListGroup>
+                )}
+              </div>
             </Col>
           </Row>
         </Container>

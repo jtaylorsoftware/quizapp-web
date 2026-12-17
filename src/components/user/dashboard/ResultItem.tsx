@@ -27,14 +27,20 @@ const ResultItem = ({
   return (
     <>
       <Row className='mb-1 align-items-center'>
-        <Col className='d-flex align-items-center justify-content-start'>
+        <Col
+          xs={12}
+          sm
+          className='d-flex align-items-center justify-content-start'>
           <h4 className='mb-0'>{title}</h4>
         </Col>
-        <Col className='d-flex align-items-center justify-content-end'>
+        <Col
+          xs={12}
+          sm
+          className='d-flex align-items-center justify-content-start justify-content-sm-end'>
           <Button
             variant='primary'
             size='sm'
-            className='ms-1'
+            className='ms-1-sm'
             disabled={score === undefined}
             onClick={() => goToResult()}>
             Details
@@ -46,15 +52,11 @@ const ResultItem = ({
           <small className='text-muted text-start'>by {createdBy} </small>
         </Col>
       </Row>
-      <Row>
-        <Col>
-          {score !== undefined ? (
-            <p className='mb-1'>Score: {(score * 100.0).toFixed(2)}%</p>
-          ) : (
-            <p className='mb-1'>Results not available</p>
-          )}
-        </Col>
-      </Row>
+      {score !== undefined ? (
+        <p className='mb-1'>Score: {(score * 100.0).toFixed(2)}%</p>
+      ) : (
+        <p className='mb-1'>Results not available</p>
+      )}
     </>
   )
 }

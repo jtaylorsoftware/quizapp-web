@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { FillInQuestion, Question } from 'api/models'
 import Icon from '@mdi/react'
 import { mdiAlertCircle } from '@mdi/js'
-import { Col, Form, Row } from 'react-bootstrap'
+import { Form } from 'react-bootstrap'
 import QuestionText from '../QuestionText'
 
 type Props = {
@@ -25,7 +25,7 @@ const QuestionEditor = ({
   const [answer, setAnswer] = useState<string>(value.correctAnswer)
 
   return (
-    <div>
+    <div className='my-2'>
       <label className='d-flex align-items-center' htmlFor={id}>
         {label}
         {validate && value.correctAnswer.length === 0 ? (
@@ -46,24 +46,20 @@ const QuestionEditor = ({
         }}
         validate={validate}
       />
-      <Row className='mb-0'>
-        <Col>
-          <Form.Control
-            type='text'
-            placeholder='Answer text...'
-            value={answer}
-            disabled={editing}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-              setAnswer(e.target.value)
-              const updatedQuestion = {
-                ...value,
-                correctAnswer: e.target.value,
-              }
-              onChange(updatedQuestion)
-            }}
-          />
-        </Col>
-      </Row>
+      <Form.Control
+        type='text'
+        placeholder='Answer text...'
+        value={answer}
+        disabled={editing}
+        onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+          setAnswer(e.target.value)
+          const updatedQuestion = {
+            ...value,
+            correctAnswer: e.target.value,
+          }
+          onChange(updatedQuestion)
+        }}
+      />
     </div>
   )
 }

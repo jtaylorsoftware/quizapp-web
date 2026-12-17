@@ -16,7 +16,7 @@ type Props = {
   onRemove: () => void
 }
 
-const QuestionBody = (props: Props) => {
+const QuestionEditor = (props: Props) => {
   const { value: question, ...rest } = props
   const { type } = question
 
@@ -30,18 +30,6 @@ const QuestionBody = (props: Props) => {
       />
     )
   }
-}
-
-const QuestionEditor = (props: Props) => {
-  return (
-    <>
-      <Row className='mb-2'>
-        <Col>
-          <QuestionBody {...props} />
-        </Col>
-      </Row>
-    </>
-  )
 }
 
 export default QuestionEditor
