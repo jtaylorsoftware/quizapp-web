@@ -10,13 +10,15 @@ import QuizItem from './QuizItem'
 type Props = {
   loading: boolean
   quizzes: QuizListing[]
+  /** Called with a quiz's id after it was deleted. */
+  onQuizDeleted?: (id: string) => void
 }
 
 /**
  * Displays a list of Quizzes created by the user with buttons to navigate
  * to the QuizEditor or full Quiz.
  */
-const QuizList = ({ loading, quizzes }: Props) => {
+const QuizList = ({ loading, quizzes, onQuizDeleted }: Props) => {
   return (
     <>
       <Row className='row mb-2 align-items-center'>
@@ -55,7 +57,7 @@ const QuizList = ({ loading, quizzes }: Props) => {
                 {quizzes.map((quiz, index) => {
                   return (
                     <ListGroup.Item key={index}>
-                      <QuizItem quiz={quiz} />
+                      <QuizItem quiz={quiz} onDeleted={onQuizDeleted} />
                     </ListGroup.Item>
                   )
                 })}

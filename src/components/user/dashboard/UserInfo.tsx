@@ -23,11 +23,13 @@ const UserInfo = () => {
   const { username, email, date, role } = user!
   const dateString = dateToLongLocaleString(date)
   const changeEmail = useCallback(
-    (email: string) => dispatch(changeUserEmail(email)),
+    (email: string, currentPassword: string) =>
+      dispatch(changeUserEmail(email, currentPassword)),
     [dispatch]
   )
   const changePassword = useCallback(
-    (password: string) => dispatch(changeUserPassword(password)),
+    (password: string, currentPassword: string) =>
+      dispatch(changeUserPassword(password, currentPassword)),
     [dispatch]
   )
   return (

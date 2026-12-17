@@ -45,11 +45,15 @@ export function loadUser(): Thunk<Promise<void>> {
  * Changes a User's email. Dispatches an action with type CHANGE_USER_INFO
  * on success and CHANGE_USER_INFO_ERROR otherwise.
  * @param email New email to replace current
+ * @param currentPassword The user's current password, which the API requires
  */
-export function changeUserEmail(email: string): Thunk<Promise<Failure | null>> {
+export function changeUserEmail(
+  email: string,
+  currentPassword: string
+): Thunk<Promise<Failure | null>> {
   return async (dispatch) => {
     try {
-      const result = await API.User.changeEmail(email)
+      const result = await API.User.changeEmail(email, currentPassword)
       if (isSuccess(result)) {
         dispatch(changeEmailAction(email))
         dispatch(
@@ -73,13 +77,15 @@ export function changeUserEmail(email: string): Thunk<Promise<Failure | null>> {
  * Changes a User's login password. Dispatches an action with type CHANGE_USER_INFO
  * on success and CHANGE_USER_INFO_ERROR otherwise.
  * @param password New password to replace current
+ * @param currentPassword The user's current password, which the API requires
  */
 export function changeUserPassword(
-  password: string
+  password: string,
+  currentPassword: string
 ): Thunk<Promise<Failure | null>> {
   return async (dispatch) => {
     try {
-      const result = await API.User.changePassword(password)
+      const result = await API.User.changePassword(password, currentPassword)
       if (isSuccess(result)) {
         dispatch(changePasswordAction())
 
@@ -129,19 +135,22 @@ export function logout(): Thunk {
 }
 
 /**
- * Deletes the current user's quiz by its id.
+ * Deletes the current user's quiz by its id. Resolves to whether the quiz was deleted.
  */
-export function deleteQuiz(quizId: ID): Thunk<Promise<void>> {
+export function deleteQuiz(quizId: ID): Thunk<Promise<boolean>> {
   return async (dispatch) => {
     try {
       const result = await API.Quiz.deleteQuiz(quizId)
       if (isSuccess(result)) {
         dispatch(deleteQuizAction(quizId))
+        return true
       } else {
         dispatch(deleteQuizError(result))
+        return false
       }
     } catch (error) {
       console.error(error)
+      return false
     }
   }
 }

@@ -1,7 +1,7 @@
 import React from 'react'
 import userEvent from '@testing-library/user-event'
 
-import { render, screen, within } from 'util/test-utils'
+import { render, screen, waitFor, within } from 'util/test-utils'
 import clone from 'clone'
 
 vi.mock('store/user/thunks')
@@ -17,7 +17,7 @@ import { calculateTimeDifference, createTimestamp } from 'util/date'
 describe('QuizItem', () => {
   const deleteQuizMock = vi
     .mocked(deleteQuiz)
-    .mockReturnValue(async (dispatch) => {})
+    .mockReturnValue(async (dispatch) => true)
   let mockState: QuizListing[]
 
   beforeEach(() => {
@@ -99,5 +99,31 @@ describe('QuizItem', () => {
     await user.click(getByText(/yes, delete/i))
 
     expect(deleteQuizMock).toHaveBeenCalled()
+  })
+
+  it('calls onDeleted with the quiz id after the quiz is deleted', async () => {
+    const onDeleted = vi.fn()
+    render(<QuizItem quiz={mockState[0]} onDeleted={onDeleted} />)
+    const user = userEvent.setup()
+
+    await user.click(screen.getByText('Delete'))
+    const { getByText } = within(screen.getByRole('dialog'))
+    await user.click(getByText(/yes, delete/i))
+
+    await waitFor(() => expect(onDeleted).toHaveBeenCalledWith(mockState[0].id))
+  })
+
+  it('does not call onDeleted when deleting the quiz fails', async () => {
+    deleteQuizMock.mockReturnValueOnce(async () => false)
+    const onDeleted = vi.fn()
+    render(<QuizItem quiz={mockState[0]} onDeleted={onDeleted} />)
+    const user = userEvent.setup()
+
+    await user.click(screen.getByText('Delete'))
+    const { getByText } = within(screen.getByRole('dialog'))
+    await user.click(getByText(/yes, delete/i))
+
+    await waitFor(() => expect(deleteQuizMock).toHaveBeenCalled())
+    expect(onDeleted).not.toHaveBeenCalled()
   })
 })

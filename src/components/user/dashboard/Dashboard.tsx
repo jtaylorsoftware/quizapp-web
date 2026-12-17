@@ -37,6 +37,7 @@ const Dashboard = () => {
               <QuizList
                 loading={data.quizzes.loading}
                 quizzes={data.quizzes.data ?? []}
+                onQuizDeleted={data.removeQuiz}
               />
             </Col>
           </Row>

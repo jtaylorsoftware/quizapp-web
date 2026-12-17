@@ -23,8 +23,6 @@ describe('RequireAuth', () => {
       username: 'username',
       email: 'email@email.com',
       role: 'student',
-      quizzes: [],
-      results: [],
     },
   }
   beforeEach(() => {

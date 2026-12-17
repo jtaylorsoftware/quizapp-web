@@ -3,7 +3,7 @@
  */
 export type ValidationError = {
   // The name causing the error, or null for a general error.
-  field?: string
+  field?: string | null
 
   // If field is a collection, contains the index in the collection.
   index?: number

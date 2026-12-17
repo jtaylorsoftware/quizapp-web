@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { z } from 'zod'
 import { Button, Col, Container, Form, Row } from 'react-bootstrap'
 
 import { Navigate, Link, useLocation } from 'react-router-dom'
@@ -6,6 +7,7 @@ import { Navigate, Link, useLocation } from 'react-router-dom'
 import { login } from 'store/auth/thunks'
 import { Failure } from 'api/api-result'
 import { useAppDispatch, useAppSelector } from 'hooks'
+import { authorizeUserBody } from 'schemas/users'
 
 const colSize = {
   sm: 8,
@@ -34,6 +36,7 @@ const Login = () => {
   const [passwordError, setPasswordError] = useState<string | undefined>(
     undefined
   )
+  const [formError, setFormError] = useState<string | undefined>(undefined)
 
   const handleUsernameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setUsernameError(undefined)
@@ -46,7 +49,9 @@ const Login = () => {
   }
 
   const handleFailure = (error: Failure | null) => {
-    if (error && error.status === 400) {
+    if (error && error.status === 401) {
+      setFormError(error.errors[0]?.message ?? 'Invalid username or password.')
+    } else if (error && error.status === 400) {
       for (const err of error.errors) {
         if (err.field === 'username') {
           setUsernameError(err.message)
@@ -61,6 +66,14 @@ const Login = () => {
     e.preventDefault()
     setUsernameError(undefined)
     setPasswordError(undefined)
+    setFormError(undefined)
+    const parsed = authorizeUserBody.safeParse({ username, password })
+    if (!parsed.success) {
+      const { fieldErrors } = z.flattenError(parsed.error)
+      setUsernameError(fieldErrors.username?.[0])
+      setPasswordError(fieldErrors.password?.[0])
+      return
+    }
     dispatch(login({ username, password })).then((result) =>
       handleFailure(result)
     )
@@ -108,6 +121,11 @@ const Login = () => {
                   ) : null}
                 </Form.Group>
               </fieldset>
+              {formError ? (
+                <div className='text-danger mb-2' role='alert'>
+                  {formError}
+                </div>
+              ) : null}
               <Button variant='primary' type='submit'>
                 Login
               </Button>

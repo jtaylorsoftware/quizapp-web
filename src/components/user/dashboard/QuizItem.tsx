@@ -17,6 +17,8 @@ import DeleteButton from './DeleteButton'
 
 type Props = {
   quiz: QuizListing
+  /** Called with the quiz's id after it was deleted. */
+  onDeleted?: (id: string) => void
 }
 
 /**
@@ -24,6 +26,7 @@ type Props = {
  */
 const QuizItem = ({
   quiz: { id, title, expiration, date, questionCount, resultsCount },
+  onDeleted,
 }: Props) => {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
@@ -56,7 +59,13 @@ const QuizItem = ({
         <Col className='d-flex align-items-center justify-content-end'>
           <DeleteButton
             text='Delete'
-            onClick={() => dispatch(deleteQuiz(id!))}
+            onClick={() =>
+              dispatch(deleteQuiz(id)).then((deleted) => {
+                if (deleted) {
+                  onDeleted?.(id)
+                }
+              })
+            }
             confirm={true}
             modalConfig={{
               header: 'Confirm Quiz Deletion',

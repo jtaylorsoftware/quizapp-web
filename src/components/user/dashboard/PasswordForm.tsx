@@ -1,11 +1,16 @@
 import React, { useCallback, useState } from 'react'
+import { z } from 'zod'
 import { Button, Col, Form, Row } from 'react-bootstrap'
 
 import { useConfirmModal } from 'hooks'
 import { Failure } from 'api/api-result'
+import { changePasswordBody, MAX_PASSWORD_BYTES } from 'schemas/users'
 
 type Props = {
-  changePassword: (password: string) => Promise<Failure | null>
+  changePassword: (
+    password: string,
+    currentPassword: string
+  ) => Promise<Failure | null>
 }
 
 /**
@@ -13,35 +18,47 @@ type Props = {
  */
 const PasswordForm = ({ changePassword }: Props) => {
   const [passwordInput, setPasswordInput] = useState({
+    currentPassword: '',
     password: '',
     confirmPassword: '',
   })
 
-  const { password, confirmPassword } = passwordInput
+  const { currentPassword, password, confirmPassword } = passwordInput
 
   const [isOpen, setIsOpen] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
+  const [currentPasswordError, setCurrentPasswordError] = useState<
+    string | null
+  >(null)
 
   const closeForm = () => {
-    setPasswordInput({ password: '', confirmPassword: '' })
+    setPasswordInput({ currentPassword: '', password: '', confirmPassword: '' })
     setIsOpen(false)
     setFormError(null)
+    setCurrentPasswordError(null)
   }
 
   const openForm = () => {
     setFormError(null)
+    setCurrentPasswordError(null)
     setIsOpen(true)
   }
 
   const onConfirm = useCallback(() => {
-    changePassword(password).then((apiError) => {
+    changePassword(password, currentPassword).then((apiError) => {
       if (apiError) {
-        setFormError('Cannot change password at this time.')
+        if (apiError.status === 403) {
+          setCurrentPasswordError(
+            apiError.errors[0]?.message ?? 'Current password is incorrect.'
+          )
+        } else {
+          setFormError('Cannot change password at this time.')
+        }
       } else {
         closeForm()
       }
     })
-  }, [password, changePassword])
+  }, [password, currentPassword, changePassword])
 
   const [Modal, , showModal] = useConfirmModal({
     header: 'Confirm Changes',
@@ -50,7 +67,11 @@ const PasswordForm = ({ changePassword }: Props) => {
   })
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormError('')
+    if (e.target.name === 'currentPassword') {
+      setCurrentPasswordError(null)
+    } else {
+      setFormError('')
+    }
     setPasswordInput({
       ...passwordInput,
       [e.target.name]: e.target.value,
@@ -59,15 +80,22 @@ const PasswordForm = ({ changePassword }: Props) => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (password && confirmPassword) {
-      if (password === confirmPassword) {
-        showModal()
-      } else {
-        setFormError('Passwords do not match.')
-      }
-    } else {
+    if (!password || !confirmPassword) {
       setFormError('Please enter a password.')
+      return
     }
+    if (password !== confirmPassword) {
+      setFormError('Passwords do not match.')
+      return
+    }
+    const parsed = changePasswordBody.safeParse({ password, currentPassword })
+    if (!parsed.success) {
+      const { fieldErrors } = z.flattenError(parsed.error)
+      setFormError(fieldErrors.password?.[0] ?? null)
+      setCurrentPasswordError(fieldErrors.currentPassword?.[0] ?? null)
+      return
+    }
+    showModal()
   }
 
   return (
@@ -87,6 +115,24 @@ const PasswordForm = ({ changePassword }: Props) => {
               <Row className='my-2'>
                 <Col>
                   <Form.Control
+                    className={currentPasswordError ? ' is-invalid' : ''}
+                    type='password'
+                    placeholder='Current password'
+                    name='currentPassword'
+                    value={currentPassword}
+                    onChange={handleChange}
+                    maxLength={MAX_PASSWORD_BYTES}
+                  />
+                  {currentPasswordError ? (
+                    <div className='invalid-feedback'>
+                      {currentPasswordError}
+                    </div>
+                  ) : null}
+                </Col>
+              </Row>
+              <Row className='my-2'>
+                <Col>
+                  <Form.Control
                     className={formError ? ' is-invalid' : ''}
                     type='password'
                     placeholder='New password'
@@ -94,7 +140,7 @@ const PasswordForm = ({ changePassword }: Props) => {
                     value={password}
                     onChange={handleChange}
                     minLength={8}
-                    maxLength={20}
+                    maxLength={MAX_PASSWORD_BYTES}
                   />
                 </Col>
               </Row>
@@ -108,7 +154,7 @@ const PasswordForm = ({ changePassword }: Props) => {
                     value={confirmPassword}
                     onChange={handleChange}
                     minLength={8}
-                    maxLength={20}
+                    maxLength={MAX_PASSWORD_BYTES}
                   />
                   {formError ? (
                     <div className='invalid-feedback'>{formError}</div>

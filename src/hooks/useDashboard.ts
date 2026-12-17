@@ -1,6 +1,6 @@
 import API from 'api'
-import { ResultListType, QuizListType, User } from 'api/models'
-import { useState } from 'react'
+import { ID, ResultListType, QuizListType, User } from 'api/models'
+import { useCallback, useState } from 'react'
 import { useMountedEffect } from 'hooks'
 import { Failure, isSuccess } from 'api/api-result'
 
@@ -13,10 +13,17 @@ type LoadingData<T> = {
 type DashboardData = {
   quizzes: LoadingData<QuizListType<'listing'>>
   results: LoadingData<ResultListType<'listing'>>
+  /** Removes a deleted quiz from the loaded list. */
+  removeQuiz: (id: ID) => void
 }
 
+type DashboardLists = Omit<DashboardData, 'removeQuiz'>
+
+/**
+ * Loads the signed-in user's quizzes and results for the dashboard, once per user.
+ */
 export const useDashboard = (user: User | null | undefined): DashboardData => {
-  const [data, setData] = useState<DashboardData>({
+  const [data, setData] = useState<DashboardLists>({
     quizzes: {
       loading: true,
     },
@@ -25,8 +32,7 @@ export const useDashboard = (user: User | null | undefined): DashboardData => {
     },
   })
 
-  const userQuizList = user?.quizzes
-  const userResultList = user?.results
+  const userId = user?.id
 
   useMountedEffect(
     (status) => {
@@ -38,7 +44,7 @@ export const useDashboard = (user: User | null | undefined): DashboardData => {
                 results: prev.results,
                 quizzes: {
                   loading: false,
-                  data: result.data,
+                  data: result.data.items,
                 },
               }
             })
@@ -56,7 +62,7 @@ export const useDashboard = (user: User | null | undefined): DashboardData => {
         }
       })
     },
-    [userQuizList]
+    [userId]
   )
 
   useMountedEffect(
@@ -69,7 +75,7 @@ export const useDashboard = (user: User | null | undefined): DashboardData => {
                 quizzes: prev.quizzes,
                 results: {
                   loading: false,
-                  data: result.data,
+                  data: result.data.items,
                 },
               }
             })
@@ -87,8 +93,18 @@ export const useDashboard = (user: User | null | undefined): DashboardData => {
         }
       })
     },
-    [userResultList]
+    [userId]
   )
 
-  return data
+  const removeQuiz = useCallback((id: ID) => {
+    setData((prev) => ({
+      results: prev.results,
+      quizzes: {
+        ...prev.quizzes,
+        data: prev.quizzes.data?.filter((quiz) => quiz.id !== id),
+      },
+    }))
+  }, [])
+
+  return { ...data, removeQuiz }
 }

@@ -21,7 +21,7 @@ const fillValidRegistrationForm = async (
   await user.type(screen.getByPlaceholderText('Username'), value)
   await user.type(screen.getByPlaceholderText('Password'), value)
   await user.type(screen.getByPlaceholderText('Confirm Password'), value)
-  await user.type(screen.getByPlaceholderText('Email'), value)
+  await user.type(screen.getByPlaceholderText('Email'), `${value}@example.com`)
 
   return value
 }
@@ -121,5 +121,29 @@ describe('Register', () => {
     expect(registerMock).toHaveBeenCalledWith(
       expect.objectContaining({ role: 'teacher' })
     )
+  })
+
+  it('shows errors for fields the API would reject without submitting', async () => {
+    mockState.auth!.isAuthenticated = false
+    const user = userEvent.setup()
+
+    render(<Register />, mockState)
+    await user.type(screen.getByPlaceholderText('Username'), 'bad name!')
+    await user.type(screen.getByPlaceholderText('Password'), 'short')
+    await user.type(screen.getByPlaceholderText('Confirm Password'), 'short')
+    await user.type(screen.getByPlaceholderText('Email'), 'not-an-email')
+    await user.click(screen.getByLabelText('Student'))
+    await user.click(screen.getByText('Register'))
+
+    expect(registerMock).not.toHaveBeenCalled()
+    expect(
+      screen.queryByText(/Username field must an alphanumeric string/)
+    ).not.toBeNull()
+    expect(
+      screen.queryByText('Email field must be in the form of a valid email')
+    ).not.toBeNull()
+    expect(
+      screen.queryByText(/Password field must be at least 8 characters/)
+    ).not.toBeNull()
   })
 })

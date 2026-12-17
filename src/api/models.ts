@@ -49,10 +49,8 @@ export type Page<T> = Omit<z.infer<ReturnType<typeof pageOf>>, 'items'> & {
 
 export type UserRole = z.infer<typeof Role>
 
-export type User = z.infer<typeof UserProfile> & {
-  quizzes: ID[]
-  results: ID[]
-}
+// The signed-in user's own data.
+export type User = z.infer<typeof UserProfile>
 
 export type UserRegistration = z.input<typeof registerUserBody>
 

@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { z } from 'zod'
 import { Button, Col, Container, Form, Row } from 'react-bootstrap'
 
 import { Navigate, Link } from 'react-router-dom'
@@ -7,6 +8,7 @@ import { register } from 'store/auth/thunks'
 import { UserRole } from 'api/models'
 import { Failure } from 'api/api-result'
 import { useAppDispatch, useAppSelector } from 'hooks'
+import { MAX_PASSWORD_BYTES, registerUserBody } from 'schemas/users'
 
 type FormError = {
   username?: string
@@ -97,6 +99,23 @@ const Register = () => {
       return
     }
 
+    const parsed = registerUserBody.safeParse({
+      username,
+      email,
+      password,
+      role,
+    })
+    if (!parsed.success) {
+      const { fieldErrors } = z.flattenError(parsed.error)
+      setFormError({
+        username: fieldErrors.username?.[0],
+        email: fieldErrors.email?.[0],
+        password: fieldErrors.password?.[0],
+        role: fieldErrors.role?.[0],
+      })
+      return
+    }
+
     if (password === passwordConfirm) {
       setFormError({ password: undefined, role: undefined })
       dispatch(register({ username, email, password, role })).then(
@@ -169,7 +188,7 @@ const Register = () => {
                     onChange={handlePasswordChange}
                     placeholder='Password'
                     minLength={8}
-                    maxLength={20}
+                    maxLength={MAX_PASSWORD_BYTES}
                     required
                   />
                   <Form.Control
@@ -183,7 +202,7 @@ const Register = () => {
                     onChange={handlePasswordChange}
                     placeholder='Confirm Password'
                     minLength={8}
-                    maxLength={20}
+                    maxLength={MAX_PASSWORD_BYTES}
                     required
                   />
                   {formError && formError.password ? (

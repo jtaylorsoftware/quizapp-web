@@ -17,13 +17,10 @@ const userSlice = createSlice({
       state.loading = false
       state.error = null
     },
-    deleteQuiz: (state, action: PayloadAction<ID>) => {
+    deleteQuiz: (state, _action: PayloadAction<ID>) => {
       if (!state.user) {
         return
       }
-      state.user.quizzes = state.user.quizzes.filter(
-        (id) => id !== action.payload
-      )
       state.loading = false
       state.error = null
     },

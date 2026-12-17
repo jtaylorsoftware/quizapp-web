@@ -1,13 +1,17 @@
 import { ApiResult, checkResponse, parseResponse } from './api-result'
 import {
   JWT,
+  Page,
+  QuizListFormat,
   QuizListType,
   ResultFormat,
   ResultListType,
+  User,
   UserLogin,
+  UserRegistration,
 } from './models'
 import { config } from './config'
-import { User, UserRegistration } from './models'
+import { MAX_PAGE_LIMIT } from 'schemas/common'
 
 /**
  * Loads the current user's profile data.
@@ -24,26 +28,30 @@ export const getProfile = async (): Promise<ApiResult<User>> => {
 }
 
 /**
- * Changes the current user's email.
+ * Changes the current user's email. Requires the user's current password.
  */
-export const changeEmail = async (email: string): Promise<ApiResult<void>> => {
+export const changeEmail = async (
+  email: string,
+  currentPassword: string
+): Promise<ApiResult<void>> => {
   const response = await fetch(`${config.baseUrl}/users/me/email/`, {
     method: 'PUT',
     headers: {
       'x-auth-token': localStorage.getItem('token') ?? '',
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ email }),
+    body: JSON.stringify({ email, currentPassword }),
   })
 
   return checkResponse(response)
 }
 
 /**
- * Changes the current user's password.
+ * Changes the current user's password. Requires the user's current password.
  */
 export const changePassword = async (
-  password: string
+  password: string,
+  currentPassword: string
 ): Promise<ApiResult<void>> => {
   const response = await fetch(`${config.baseUrl}/users/me/password/`, {
     method: 'PUT',
@@ -51,20 +59,21 @@ export const changePassword = async (
       'x-auth-token': localStorage.getItem('token') ?? '',
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ password }),
+    body: JSON.stringify({ password, currentPassword }),
   })
 
   return checkResponse(response)
 }
 
 /**
- * Gets all of the current user's quizzes in the given format, either `'listing'` or `'full'`.
+ * Gets the first page of the current user's quizzes in the given format, either
+ * `'listing'` or `'full'`. The page holds as many quizzes as the API allows.
  */
-export const getQuizzes = async <T extends ResultFormat>(
+export const getQuizzes = async <T extends QuizListFormat>(
   format: T
-): Promise<ApiResult<QuizListType<T>>> => {
+): Promise<ApiResult<Page<QuizListType<T>[number]>>> => {
   const response = await fetch(
-    `${config.baseUrl}/users/me/quizzes?format=${format}`,
+    `${config.baseUrl}/users/me/quizzes?format=${format}&limit=${MAX_PAGE_LIMIT}`,
     {
       method: 'GET',
       headers: {
@@ -73,17 +82,18 @@ export const getQuizzes = async <T extends ResultFormat>(
     }
   )
 
-  return parseResponse<QuizListType<T>>(response)
+  return parseResponse<Page<QuizListType<T>[number]>>(response)
 }
 
 /**
- * Gets all of the current user's quiz results in the given format, either `'listing'` or `'full'`.
+ * Gets the first page of the current user's quiz results in the given format, either
+ * `'listing'` or `'full'`. The page holds as many results as the API allows.
  */
 export const getResults = async <T extends ResultFormat>(
   format: T
-): Promise<ApiResult<ResultListType<T>>> => {
+): Promise<ApiResult<Page<ResultListType<T>[number]>>> => {
   const response = await fetch(
-    `${config.baseUrl}/users/me/results?format=${format}`,
+    `${config.baseUrl}/users/me/results?format=${format}&limit=${MAX_PAGE_LIMIT}`,
     {
       method: 'GET',
       headers: {
@@ -92,7 +102,7 @@ export const getResults = async <T extends ResultFormat>(
     }
   )
 
-  return parseResponse<ResultListType<T>>(response)
+  return parseResponse<Page<ResultListType<T>[number]>>(response)
 }
 
 /**
