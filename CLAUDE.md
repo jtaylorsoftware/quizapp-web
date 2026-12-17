@@ -1,74 +1,88 @@
 # CLAUDE.md
 
-QuizNow web client: React 19 SPA + TypeScript, built with Vite, state in Redux Toolkit, styled with React-Bootstrap and Sass.
+QuizNow web client: React 19 SPA + TypeScript, built with Vite, state in Redux Toolkit, styled with React-Bootstrap and Sass. The backend is quizapp-api (a separate repo).
 
 ## Structure
 
-`src/` is split by role; `components/` has one folder per feature (`app/`, `quiz/`, `user/`, ...):
-
-| Path                              | Contents                                                                                                                                                                                                                             |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `index.html`                      | Vite entry page; loads `src/index.tsx`                                                                                                                                                                                               |
-| `src/index.tsx`                   | Entry point: Redux `Provider`, redux-persist `PersistGate`, `BrowserRouter`, global CSS (Bootstrap, flatpickr, `styles/theme.scss`)                                                                                                  |
-| `src/components/app/`             | `App.tsx` (the route table), `Navbar`, `AlertBar`, `Landing`                                                                                                                                                                         |
-| `src/components/routing/`         | Route guards: `RequireAuth` (token present and unexpired), `RequireRole` (`teacher`/`student`), `QuizRoute` (owner sees results, others the form)                                                                                    |
-| `src/components/quiz/answerform/` | Taking a quiz: `QuizAnswerForm`, question inputs per type (`Fillin/`, `MultipleChoice/`), error screens                                                                                                                              |
-| `src/components/quiz/editor/`     | Creating and editing quizzes: `QuizCreator` and `QuizEditor` load/submit, `QuizEditorForm` is the shared form; per-type editors in `Fillin/`, `MultipleChoice/`                                                                      |
-| `src/components/quiz/result/`     | Viewing results: `QuizResult` (one result), `QuizResultList` (owner's view of all results), scored questions per type                                                                                                                |
-| `src/components/quiz/common/`     | Pieces shared by the quiz screens                                                                                                                                                                                                    |
-| `src/components/user/`            | `Login`, `Register`, and `dashboard/` (profile, email/password forms, quiz and result lists, account deletion)                                                                                                                       |
-| `src/components/common/`          | Generic widgets: `ConfirmModal`, `DateTimePicker` (flatpickr), `Spinner`                                                                                                                                                             |
-| `src/components/errors/`          | `ErrorPage` for a status code                                                                                                                                                                                                        |
-| `src/api/`                        | `fetch` wrappers per resource (`quiz.ts`, `results.ts`, `user.ts`), exported together as `API` from `api/index.ts`; response models (`models.ts`), `ApiResult` (`result.ts`), `ValidationError` (`error.ts`), base URL (`config.ts`) |
-| `src/store/`                      | Redux store (`store.ts`), root reducer (`reducer.ts`), and one folder per slice (`alerts/`, `auth/`, `user/`) with `slice.ts`, `thunks.ts`, `types.ts`                                                                               |
-| `src/hooks/`                      | Data-loading hooks (`useQuiz`, `useResultList`/`useSingleResult`, `useDashboard`), `useConfirmModal`, `useBeforeUnload`, `useMountedEffect`, `useQuery`, and the typed `useAppDispatch`/`useAppSelector`; import them from `hooks`   |
-| `src/util/`                       | Date formatting, JWT expiry check, and the test render helper (`test-utils.tsx`)                                                                                                                                                     |
-| `src/mocks/state.ts`              | Fixture objects for tests (user, quizzes, results, auth state)                                                                                                                                                                       |
-| `src/styles/`                     | Sass partials, one per component area, all pulled in by `theme.scss`; `_bootstrap-theme.scss` overrides Bootstrap                                                                                                                    |
-| `.github/workflows/ci.yaml`       | Test, build, and (on version tags) upload `build/` to S3                                                                                                                                                                             |
+| Path                | Contents                                                    |
+| ------------------- | ----------------------------------------------------------- |
+| `src/components/`   | React components, one folder per feature area               |
+| `src/api/`          | Requests to the backend and the response and request types  |
+| `src/schemas/`      | zod schemas copied from quizapp-api, and validation helpers |
+| `src/store/`        | Redux store and slices for global state                     |
+| `src/hooks/`        | Shared hooks, including per-screen data loading             |
+| `src/util/`         | Generic helpers and the test render helper                  |
+| `src/mocks/`        | Fixtures for tests                                          |
+| `src/styles/`       | Sass theme and component styles                             |
+| `.github/workflows` | CI                                                          |
 
 ## Commands
 
 - `npm start` runs the Vite dev server.
-- `npm test` runs Vitest in **watch mode**. For a single run, as CI does: `npm test -- --run`. One file: `npm test -- --run src/components/user/Login.test.tsx` (add `-t '<name>'` to filter by test name).
+- `npm test` runs Vitest in **watch mode**. For a single run, as CI does: `npm test -- --run`. One file: `npm test -- --run <path>` (add `-t '<name>'` to filter by test name).
 - `npm run build` builds into `build/`; `npm run serve` previews it.
 - Type check: `npx tsc` (`noEmit` is set in `tsconfig.json`; Vite doesn't type check). Format: `npm run format`.
 
-Env var: `VITE_API_HOST`, the API's base URL (read in `api/config.ts`).
+Env var: `VITE_API_HOST`, the API's host only (e.g. `http://localhost:8080`). `api/config.ts` appends the API path.
 
 ## Module resolution
 
-Imports are bare paths rooted at `src`, e.g. `import API from 'api'` or `import { useAppSelector } from 'hooks'`, via `"paths": { "*": ["./src/*"] }` in `tsconfig.json` and `resolve.tsconfigPaths` in `vite.config.ts`. Relative imports are used only within a feature folder (`./QuizEditorForm`).
+Imports are bare paths rooted at `src` (`import API from 'api'`, `import { useAppSelector } from 'hooks'`), via `"paths"` in `tsconfig.json`. Relative imports are used only within a feature folder.
 
 ## Conventions
 
-### Components
+### The API
 
-- Function components and hooks only, no classes. Each component is the default export of a file named after it.
-- Question-type-specific components live in `Fillin/` and `MultipleChoice/` subfolders, one set per screen (answer form, editor, result).
+- The client targets one API version. The version appears only in the URL path in `api/config.ts`: never in folder, file or identifier names, or comments. Commit messages may mention it.
+- `src/schemas/` holds zod schemas copied from quizapp-api (each file's header names the source files and commit). When the API changes, re-copy them rather than hand-editing, and update the header. Response schemas come from quizapp-api's `src/api/openapi/`, request schemas from `src/api/middleware/validation/`. When copying: drop the `.openapi()` calls and the `V2` variants, keep only the request schemas the current API uses, and use `new TextEncoder().encode(v).length` in place of `Buffer.byteLength`.
+- Response types are inferred from those schemas in `api/models.ts`. Responses are not parsed at runtime.
+- Components and thunks call the backend only through `API` (`api/index.ts`). Each API function makes one request and returns `ApiResult<T>` (`Success<T>` or `Failure` with status and errors). API functions report only what the server returned; they never fake a server response.
+
+### Validation
+
+- Client-side validation uses the copied request schemas and runs in the UI flow: a form checks its input on submit and shows errors through its own error display, without calling the API. Server errors are still handled after the request.
+- Validation helpers that wrap the schemas live in `src/schemas/` too, not in components or `util/`.
+
+### Components and state
+
+- Function components and hooks only. Each component is the default export of a file named after it.
 - Routes and their guards are declared only in `components/app/App.tsx`. Guards wrap the page element: `RequireAuth` outermost, then `RequireRole`.
-
-### API layer
-
-- Components and thunks call the backend only through `API` (`api/index.ts`), never `fetch` directly. Each function in `src/api/` makes one request and returns `Promise<ApiResult<T>>`, a `Success<T>` or a `Failure` (status plus `ValidationError[]`). Use `parseResponse` when the body is needed and `checkResponse` when it isn't; both turn exceptions into `Failure(500, [])`. Narrow with `isSuccess`.
-- Types for request and response bodies live in `models.ts`; components use these directly rather than defining their own. Formats are chosen with a generic parameter (`QuizFormat` `'full' | 'form'`, `ResultFormat` `'full' | 'listing'`) and the return type follows it (`QuizType<T>`, `SingleResultType<T>`, ...).
-
-### State
-
-- The store has three slices: `auth` (token, `isAuthenticated`), `user` (the signed-in user's profile, including their quiz and result ids) and `alerts` (toasts shown by `AlertBar`). Only these are global; quizzes and results are loaded per screen through hooks or `API` calls and kept in component state.
-- `store.ts` exports two builders: the default export wraps the reducer in redux-persist (persists everything but `alerts` to `localStorage`) for the app, and `createAppStore(preloadedState)` builds a plain store for tests.
-- Side effects go in thunks (`store/*/thunks.ts`, typed `Thunk<R>`), not slices. Thunks for form submissions return `Promise<Failure | null>` so the form can show the errors; others dispatch an error action.
-- Login and register store the token in `localStorage` as well as `auth`, then dispatch `loadUser()`. `clearAuth()` removes both. Show user-facing messages with `createAlert({ msg, type })`, which clears itself after 3 seconds.
+- Only auth, the signed-in user's profile and alerts are global (Redux). Quizzes and results are loaded per screen through hooks or `API` calls and kept in component state.
+- Side effects go in thunks, not slices. Thunks for form submissions return `Promise<Failure | null>` so the form can show the errors.
 - Use `useAppDispatch` and `useAppSelector` from `hooks`, not the untyped react-redux hooks.
-
-### Hooks
-
-- Loading hooks return a tuple `[data, error, loading]` (`error` is a `Failure`).
-- Async work that sets state after an `await` runs in `useMountedEffect`, and checks `status.mounted` before setting state.
+- Async work that sets state after an `await` runs in `useMountedEffect` and checks `status.mounted` before setting state.
 
 ## Tests
 
-- Vitest with `globals: true` (`describe`, `it`, `vi` need no import), jsdom, and jest-dom matchers (`src/setup-tests.ts`). Tests sit next to their component as `*.test.tsx`.
-- Render with `render` from `util/test-utils`, not `@testing-library/react` directly: `render(ui, preloadedState, initialLocation)` wraps the UI in a fresh store and a `MemoryRouter`, and adds a `data-testid='router-location'` element whose text is the current path and query, for asserting navigation.
-- Network calls are mocked at the module level with `vi.mock('api')`, `vi.mock('hooks/useQuiz')`, `vi.mock('store/user/thunks')` and so on, then `vi.mocked(...)`. Build fixtures from `mocks/state.ts`.
+- Vitest with globals, jsdom and jest-dom matchers. Tests sit next to their code as `*.test.ts(x)`.
+- Render with `render` from `util/test-utils`, not `@testing-library/react` directly: it wraps the UI in a fresh store and a `MemoryRouter`, and adds a `data-testid='router-location'` element for asserting navigation.
+- Mock network calls at the module level (`vi.mock('api')`, `vi.mock('store/user/thunks')`, ...) and build fixtures from `mocks/state.ts`.
+- Query by role, label or text (`getByRole`, `getByText`, ...), not by markup structure such as class names or `closest('.row')`. Layout changes shouldn't break tests whose requirements didn't change.
 - `vite.config.ts` passes `--no-experimental-webstorage` to test workers so Node's own `localStorage` doesn't shadow jsdom's.
+
+### Test-driven changes
+
+Work test first, in a loop, until the feature is complete. For a refactor that doesn't change behavior, don't change tests: they must pass before and after.
+
+1. **Run the tests before starting** to record which already fail. Those failures are not part of the feature: leave them alone and report them.
+2. **Write or change the tests first** to state the new requirements:
+   - A requirement changes what an existing test checks: update that test to verify the new requirement. If the new requirement completely supersedes it, replace the test.
+   - A behavior change falls within the scope of an existing test: add the verification to that test.
+   - Otherwise, including new behavior: add a new test.
+   - Touch only tests in scope for the feature.
+3. **Run the tests and check they fail or pass as expected.** The new and updated tests should fail for the reason the code doesn't do it yet; everything else should still pass. Failing because something the test imports doesn't exist yet counts as expected. A test that passes too early, or fails for a different reason, means the test is wrong: fix it before writing code.
+4. **Implement the code change and run the tests again.** For each test that still fails or newly breaks, find the cause:
+   - A test you didn't change in step 2 broke because of the changed requirement: go back to step 2 for that test.
+   - The code has a bug: fix the code.
+   - The test has a bug (a test you just wrote or changed can be wrong too): fix the test.
+
+   Never change a test just to make it pass. Every test change must be justified by a requirement: name the requirement the test verifies and show how the test was wrong about it.
+
+5. **Repeat** steps 2–4 until the feature is complete, all tests pass (apart from the failures recorded in step 1), `npx tsc` is clean and `npx prettier --check .` passes.
+
+## Commits
+
+These apply to source code changes. Changes to CLAUDE.md and other docs don't follow them unless asked.
+
+- One feature per commit, each passing tests, type check and format check.
+- The commit message says which tests changed and names the requirement behind each change.
