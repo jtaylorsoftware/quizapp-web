@@ -1,4 +1,4 @@
-// Copied from quizapp-api at 53396bb: src/api/openapi/quizzes.ts (responses) and
+// Copied from quizapp-api at 7856fc8: src/api/openapi/quizzes.ts (responses) and
 // src/api/middleware/validation/quiz.ts (requests). Keep in step with the server rather
 // than changing the rules here.
 
@@ -59,7 +59,7 @@ export const FormQuestion = z.discriminatedUnion('type', [
 /** A quiz's settings with counts in place of its questions and results. */
 export const QuizListing = z.object({
   id: Id,
-  date: DateTime,
+  createdAt: DateTime,
   /** The id of the quiz owner. */
   user: Id,
   title: z.string(),
@@ -85,7 +85,7 @@ export const Quiz = QuizListing.extend({
 /** A quiz for users to answer, without its correct answers or the settings only its owner needs. */
 export const QuizForm = z.object({
   id: Id,
-  date: DateTime,
+  createdAt: DateTime,
   /** The username of the owner. */
   user: z.string(),
   title: z.string(),

@@ -19,7 +19,7 @@ describe('RequireAuth', () => {
     error: null,
     user: {
       id: 'id',
-      date: 'date',
+      createdAt: 'date',
       username: 'username',
       email: 'email@email.com',
       role: 'student',

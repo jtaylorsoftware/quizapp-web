@@ -20,8 +20,8 @@ import DeleteButton from './DeleteButton'
 const UserInfo = () => {
   const dispatch = useAppDispatch()
   const user = useAppSelector((state) => state.user.user)
-  const { username, email, date, role } = user!
-  const dateString = dateToLongLocaleString(date)
+  const { username, email, createdAt, role } = user!
+  const dateString = dateToLongLocaleString(createdAt)
   const changeEmail = useCallback(
     (email: string, currentPassword: string) =>
       dispatch(changeUserEmail(email, currentPassword)),

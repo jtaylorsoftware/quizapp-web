@@ -60,7 +60,7 @@ describe('UserInfo', () => {
 
   it("renders the user's registration date", () => {
     render(<UserInfo />, mockState)
-    const date = dateToLongLocaleString(mockState.user.user!.date)
+    const date = dateToLongLocaleString(mockState.user.user!.createdAt)
     expect(screen.getByText(date)).not.toBeNull()
   })
 

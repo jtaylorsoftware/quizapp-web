@@ -25,7 +25,7 @@ type Props = {
  * Displays the short info listing for a Quiz
  */
 const QuizItem = ({
-  quiz: { id, title, expiration, date, questionCount, resultsCount },
+  quiz: { id, title, expiration, createdAt, questionCount, resultsCount },
   onDeleted,
 }: Props) => {
   const dispatch = useAppDispatch()
@@ -45,9 +45,11 @@ const QuizItem = ({
   // calculate if expired
   useEffect(() => {
     const now = moment()
-    setTimestamp(createTimestamp(calculateTimeDifference(now, moment(date))))
+    setTimestamp(
+      createTimestamp(calculateTimeDifference(now, moment(createdAt)))
+    )
     setIsExpired(isDateInPast(expiration))
-  }, [expiration, date])
+  }, [expiration, createdAt])
 
   const linkToQuiz = `/quizzes/${id}/form`
   return (

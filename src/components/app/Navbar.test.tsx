@@ -64,7 +64,7 @@ describe('Navbar', () => {
         loading: false,
         user: {
           id: '',
-          date: '',
+          createdAt: '',
           username: '',
           email: '',
           role: 'teacher',
@@ -90,7 +90,7 @@ describe('Navbar', () => {
         loading: false,
         user: {
           id: '',
-          date: '',
+          createdAt: '',
           username: '',
           email: '',
           role: 'student',

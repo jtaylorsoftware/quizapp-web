@@ -22,7 +22,7 @@ describe('QuizResultList', () => {
     id: 'quizid0',
     user: 'userid0',
     title: 'My Quiz',
-    date: moment().toISOString(),
+    createdAt: moment().toISOString(),
     isPublic: true,
     allowedUsers: [],
     expiration: moment().add(1, 'd').toISOString(),
@@ -36,7 +36,7 @@ describe('QuizResultList', () => {
   const mockResults: ResultListing[] = [
     {
       id: 'resultid0',
-      date: moment().toISOString(),
+      createdAt: moment().toISOString(),
       user: 'userid1',
       quiz: 'quizid0',
       quizOwner: 'userid0',

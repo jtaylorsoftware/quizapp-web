@@ -1,4 +1,4 @@
-// Copied from quizapp-api at 53396bb: src/api/openapi/users.ts (responses) and
+// Copied from quizapp-api at 7856fc8: src/api/openapi/users.ts (responses) and
 // src/api/middleware/validation/user.ts (requests). Keep in step with the server rather
 // than changing the rules here.
 
@@ -16,7 +16,7 @@ export const Role = z.enum(ALLOWED_ROLES)
 /** The signed-in user's own data. */
 export const UserProfile = z.object({
   id: Id,
-  date: DateTime,
+  createdAt: DateTime,
   username: z.string(),
   email: z.string(),
   role: Role,

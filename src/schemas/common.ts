@@ -1,4 +1,4 @@
-// Copied from quizapp-api at 53396bb: src/api/openapi/common.ts and
+// Copied from quizapp-api at 7856fc8: src/api/openapi/common.ts and
 // src/api/middleware/validation/shared.ts. Keep in step with the server rather than
 // changing the rules here.
 

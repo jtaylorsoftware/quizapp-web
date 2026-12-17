@@ -31,7 +31,7 @@ export const user: UserState = {
   error: null,
   user: {
     id: userid(0),
-    date: now,
+    createdAt: now,
     username: username(0),
     email: 'email@email.com',
     role: 'student',
@@ -40,7 +40,7 @@ export const user: UserState = {
 
 export const quiz: QuizForm = {
   id: quizid(0),
-  date: now,
+  createdAt: now,
   user: username(0),
   title: 'quiz0',
   expiration: expiration,
@@ -56,7 +56,7 @@ export const quiz: QuizForm = {
 
 export const scoredQuiz: Quiz = {
   id: quizid(0),
-  date: now,
+  createdAt: now,
   user: username(0),
   title: 'quiz0',
   expiration: expiration,
@@ -80,7 +80,7 @@ export const scoredQuiz: Quiz = {
 export const quizResults: ResultListing[] = [
   {
     id: resultid(0),
-    date: now,
+    createdAt: now,
     user: userid(1),
     quiz: quizid(0),
     quizOwner: userid(0),
@@ -93,7 +93,7 @@ export const quizResults: ResultListing[] = [
 
 export const result: Result = {
   id: resultid(0),
-  date: now,
+  createdAt: now,
   user: userid(1),
   quiz: quizid(0),
   quizOwner: userid(0),
@@ -111,7 +111,7 @@ export const quizzes: QuizListing[] = [
     id: quizid(0),
     user: userid(0),
     title: 'quiz0',
-    date: now,
+    createdAt: now,
     expiration: expiration,
     questionCount: 1,
     resultsCount: 1,

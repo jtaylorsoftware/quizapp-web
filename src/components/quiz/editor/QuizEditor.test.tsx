@@ -26,7 +26,7 @@ const quiz: Quiz = {
   id: 'quizid',
   user: 'userid0',
   title: 'My Quiz',
-  date: moment().toISOString(),
+  createdAt: moment().toISOString(),
   isPublic: true,
   allowedUsers: [],
   expiration: moment().add(1, 'd').toISOString(),

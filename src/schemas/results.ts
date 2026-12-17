@@ -1,4 +1,4 @@
-// Copied from quizapp-api at 53396bb: src/api/openapi/results.ts (responses) and
+// Copied from quizapp-api at 7856fc8: src/api/openapi/results.ts (responses) and
 // src/api/middleware/validation/result.ts (requests). Keep in step with the server rather
 // than changing the rules here.
 
@@ -41,7 +41,7 @@ export const GradedAnswer = z.discriminatedUnion('type', [
 /** A quiz result without its graded answers. */
 export const ResultListing = z.object({
   id: Id,
-  date: DateTime,
+  createdAt: DateTime,
   /** The id of the user who submitted the result. */
   user: Id,
   /** The id of the quiz. */

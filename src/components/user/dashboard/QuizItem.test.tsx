@@ -51,10 +51,10 @@ describe('QuizItem', () => {
 
   it('renders the timestamp correctly for old quizzes', () => {
     const quiz = mockState[0]
-    quiz.date = moment().subtract(2, 'y').toISOString()
+    quiz.createdAt = moment().subtract(2, 'y').toISOString()
     render(<QuizItem quiz={quiz} />)
     const timestamp = createTimestamp(
-      calculateTimeDifference(moment(), moment(quiz.date))
+      calculateTimeDifference(moment(), moment(quiz.createdAt))
     )
     expect(screen.queryByText(`Created ${timestamp}`)).not.toBeNull()
   })
