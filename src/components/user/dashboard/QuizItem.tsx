@@ -13,7 +13,7 @@ import {
 } from 'util/date'
 import { QuizListing } from 'api/models'
 
-import DeleteButton from './DeleteButton'
+import DeleteButton from 'components/common/DeleteButton'
 
 type Props = {
   quiz: QuizListing

@@ -11,7 +11,7 @@ import { useAppDispatch, useAppSelector } from 'hooks'
 
 import PasswordForm from './PasswordForm'
 import EmailForm from './EmailForm'
-import DeleteButton from './DeleteButton'
+import DeleteButton from 'components/common/DeleteButton'
 
 /**
  * Displays the User's info to a dashboard block. Allows editing of password and email

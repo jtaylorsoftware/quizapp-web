@@ -3,7 +3,7 @@ import { Col, Container, Row } from 'react-bootstrap'
 
 import { useAppSelector, useDashboard } from 'hooks'
 
-import UserInfo from './UserInfo'
+import UserInfo from 'components/user/profile/UserInfo'
 import Spinner from 'components/common/Spinner'
 import QuizList from './QuizList'
 import ResultList from './ResultList'
