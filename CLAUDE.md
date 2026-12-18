@@ -85,4 +85,5 @@ Work test first, in a loop, until the feature is complete. For a refactor that d
 These apply to source code changes. Changes to CLAUDE.md and other docs don't follow them unless asked.
 
 - One feature per commit, each passing tests, type check and format check.
-- The commit message says which tests changed and names the requirement behind each change.
+- Write commit messages a person can take in at a glance: a short subject line and, if needed, a few plain sentences on what changed and why.
+- Don't list the changes, especially when the list just repeats which files changed. No markers like "(new)", and no "Tests:" sections.
