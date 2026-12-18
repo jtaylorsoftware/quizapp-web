@@ -37,6 +37,9 @@ const Navbar = () => {
                 <Nav.Link as={Link} to='/dashboard'>
                   Dashboard
                 </Nav.Link>
+                <Nav.Link as={Link} to='/profile'>
+                  Profile
+                </Nav.Link>
                 <Nav.Link
                   as={Button}
                   variant='link'

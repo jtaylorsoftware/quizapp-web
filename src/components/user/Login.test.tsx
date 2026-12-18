@@ -28,11 +28,21 @@ describe('Login', () => {
   //   render(<Login />, mockState)
   // })
 
-  // it('redirects to /dashboard if user is authenticated', () => {
-  //   mockState.auth!.isAuthenticated = true
-  //   render(<Login />, mockState)
-  //   expect(screen.getByTestId('router-location').textContent).toContain('/dashboard')
-  // })
+  it('redirects to /dashboard if user is authenticated without a referrer', async () => {
+    mockState.auth!.isAuthenticated = true
+    render(
+      <Routes>
+        <Route path='/login' element={<Login />} />
+        <Route path='/dashboard' element={<p>Dashboard destination</p>} />
+      </Routes>,
+      mockState,
+      '/login'
+    )
+    await waitFor(() =>
+      expect(screen.getByText('Dashboard destination')).toBeInTheDocument()
+    )
+    expect(screen.getByTestId('router-location').textContent).toBe('/dashboard')
+  })
 
   it('redirects to referrer location if user is authenticated and referrer exists', async () => {
     mockState.auth!.isAuthenticated = true

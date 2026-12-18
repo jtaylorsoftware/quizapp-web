@@ -14,7 +14,7 @@ import EmailForm from './EmailForm'
 import DeleteButton from 'components/common/DeleteButton'
 
 /**
- * Displays the User's info to a dashboard block. Allows editing of password and email
+ * Displays the User's info on the Profile page. Allows editing of password and email
  * through child components.
  */
 const UserInfo = () => {

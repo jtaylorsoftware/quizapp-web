@@ -50,6 +50,7 @@ describe('Navbar', () => {
     render(<Navbar />, mockStore)
     expect(screen.queryByText('Create')).toBeNull()
     expect(screen.queryByText('Dashboard')).toBeNull()
+    expect(screen.queryByText('Profile')).toBeNull()
     expect(screen.queryByText('Logout')).toBeNull()
   })
 
@@ -76,6 +77,7 @@ describe('Navbar', () => {
     render(<Navbar />, mockStore)
     expect(screen.queryByText('Create')).not.toBeNull()
     expect(screen.queryByText('Dashboard')).not.toBeNull()
+    expect(screen.queryByText('Profile')).not.toBeNull()
     expect(screen.queryByText('Logout')).not.toBeNull()
   })
 
@@ -102,7 +104,25 @@ describe('Navbar', () => {
     render(<Navbar />, mockStore)
     expect(screen.queryByText('Create')).toBeNull()
     expect(screen.queryByText('Dashboard')).not.toBeNull()
+    expect(screen.queryByText('Profile')).not.toBeNull()
     expect(screen.queryByText('Logout')).not.toBeNull()
+  })
+
+  it('links Profile to the profile page inside the collapsing menu', () => {
+    const mockStore = {
+      alerts: [],
+      auth: {
+        token: '',
+        isAuthenticated: true,
+      },
+    }
+
+    render(<Navbar />, mockStore)
+    const profileLink = screen.getByRole('link', { name: 'Profile' })
+    expect(profileLink).toHaveAttribute('href', '/profile')
+    const toggle = screen.getByRole('button', { name: /toggle navigation/i })
+    const menu = document.getElementById(toggle.getAttribute('aria-controls')!)
+    expect(menu).toContainElement(profileLink)
   })
 
   it('calls the logout function when logout is clicked', async () => {

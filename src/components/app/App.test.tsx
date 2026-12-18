@@ -44,6 +44,33 @@ describe('App', () => {
     expect(screen.getByText(/Assessing others/)).toBeInTheDocument()
   })
 
+  it('renders the dashboard without user info on /dashboard', () => {
+    mockState.auth!.token = 'token'
+    mockState.auth!.isAuthenticated = true
+    mockState.user!.user!.role = 'teacher'
+
+    render(<App />, mockState, '/dashboard')
+
+    expect(screen.queryByText(/quizzes you created/i)).not.toBeNull()
+    expect(screen.queryByText(/hello/i)).toBeNull()
+  })
+
+  it('renders the user info on /profile', () => {
+    mockState.auth!.token = 'token'
+    mockState.auth!.isAuthenticated = true
+
+    render(<App />, mockState, '/profile')
+
+    expect(screen.queryByText(/hello/i)).not.toBeNull()
+    expect(screen.queryByText(/email:/i)).not.toBeNull()
+  })
+
+  it('redirects to login from /profile when not signed in', () => {
+    render(<App />, mockStore, '/profile')
+
+    expect(screen.getByTestId('router-location').textContent).toBe('/login')
+  })
+
   it('renders a 403 page for student on /quizzes/create while keeping route path', () => {
     mockState.auth!.token = 'token'
     mockState.auth!.isAuthenticated = true

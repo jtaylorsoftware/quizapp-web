@@ -37,12 +37,12 @@ describe('Dashboard', () => {
     expect(screen.queryByRole('status')).not.toBeNull()
   })
 
-  it('renders user info', () => {
+  it('does not render user info', () => {
     mockState.auth!.isAuthenticated = true
     render(<Dashboard />, mockState)
-    expect(screen.queryByText(/hello/i)).not.toBeNull()
-    expect(screen.queryByText(/email:/i)).not.toBeNull()
-    expect(screen.queryByText(/joined/i)).not.toBeNull()
+    expect(screen.queryByText(/hello/i)).toBeNull()
+    expect(screen.queryByText(/email:/i)).toBeNull()
+    expect(screen.queryByText(/joined/i)).toBeNull()
   })
 
   it('renders the quiz list if the user is a teacher', () => {
