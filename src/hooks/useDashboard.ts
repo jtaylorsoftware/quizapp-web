@@ -1,9 +1,8 @@
 import API from 'api'
-import { ID, ResultListType, QuizListType, User } from 'api/models'
+import { Page, QuizListing, ResultListing, User } from 'api/models'
 import { useCallback, useState } from 'react'
 import { useMountedEffect } from 'hooks'
 import { Failure, isSuccess } from 'api/api-result'
-import { MAX_PAGE_LIMIT } from 'schemas/common'
 
 type LoadingData<T> = {
   loading: boolean
@@ -12,100 +11,86 @@ type LoadingData<T> = {
 }
 
 type DashboardData = {
-  quizzes: LoadingData<QuizListType<'listing'>>
-  results: LoadingData<ResultListType<'listing'>>
-  /** Removes a deleted quiz from the loaded list. */
-  removeQuiz: (id: ID) => void
+  quizzes: LoadingData<Page<QuizListing>>
+  results: LoadingData<Page<ResultListing>>
+  /** Loads the current page again, such as after a quiz on it was deleted. */
+  reload: () => void
 }
 
-type DashboardLists = Omit<DashboardData, 'removeQuiz'>
+type DashboardLists = Omit<DashboardData, 'reload'>
 
 /**
- * Loads the signed-in user's quizzes and results for the dashboard, once per user.
+ * Loads one page of the signed-in user's dashboard list: their quizzes for a
+ * teacher or their results for a student. Loads again when the user or page
+ * changes, or on `reload`.
+ * @param page 1-based number of the page to load.
+ * @param limit Most items on a page.
  */
-export const useDashboard = (user: User | null | undefined): DashboardData => {
+export const useDashboard = (
+  user: User | null | undefined,
+  page: number,
+  limit: number
+): DashboardData => {
   const [data, setData] = useState<DashboardLists>({
-    quizzes: {
-      loading: true,
-    },
-    results: {
-      loading: true,
-    },
+    quizzes: { loading: true },
+    results: { loading: true },
   })
+  const [reloadCount, setReloadCount] = useState(0)
 
   const userId = user?.id
+  const role = user?.role
 
   useMountedEffect(
     (status) => {
-      API.User.getQuizzes('listing', 1, MAX_PAGE_LIMIT).then((result) => {
-        if (status.mounted) {
-          if (isSuccess(result)) {
-            setData((prev) => {
-              return {
-                results: prev.results,
-                quizzes: {
-                  loading: false,
-                  data: result.data.items,
-                },
-              }
-            })
-          } else {
-            setData((prev) => {
-              return {
-                results: prev.results,
-                quizzes: {
-                  loading: false,
-                  error: result,
-                },
-              }
-            })
-          }
+      if (role !== 'teacher') {
+        return
+      }
+      // Keep the shown page until the next one arrives, so the table doesn't
+      // flicker to a spinner on every page change.
+      setData((prev) => ({
+        ...prev,
+        quizzes: { ...prev.quizzes, loading: true },
+      }))
+      API.User.getQuizzes('listing', page, limit).then((result) => {
+        if (!status.mounted) {
+          return
         }
+        setData((prev) => ({
+          ...prev,
+          quizzes: isSuccess(result)
+            ? { loading: false, data: result.data }
+            : { loading: false, error: result },
+        }))
       })
     },
-    [userId]
+    [userId, role, page, limit, reloadCount]
   )
 
   useMountedEffect(
     (status) => {
-      API.User.getResults('listing', 1, MAX_PAGE_LIMIT).then((result) => {
-        if (status.mounted) {
-          if (isSuccess(result)) {
-            setData((prev) => {
-              return {
-                quizzes: prev.quizzes,
-                results: {
-                  loading: false,
-                  data: result.data.items,
-                },
-              }
-            })
-          } else {
-            setData((prev) => {
-              return {
-                quizzes: prev.quizzes,
-                results: {
-                  loading: false,
-                  error: result,
-                },
-              }
-            })
-          }
+      if (role !== 'student') {
+        return
+      }
+      setData((prev) => ({
+        ...prev,
+        results: { ...prev.results, loading: true },
+      }))
+      API.User.getResults('listing', page, limit).then((result) => {
+        if (!status.mounted) {
+          return
         }
+        setData((prev) => ({
+          ...prev,
+          results: isSuccess(result)
+            ? { loading: false, data: result.data }
+            : { loading: false, error: result },
+        }))
       })
     },
-    [userId]
+    [userId, role, page, limit, reloadCount]
   )
 
-  const removeQuiz = useCallback((id: ID) => {
-    setData((prev) => ({
-      results: prev.results,
-      quizzes: {
-        ...prev.quizzes,
-        data: prev.quizzes.data?.filter((quiz) => quiz.id !== id),
-      },
-    }))
-  }, [])
+  const reload = useCallback(() => setReloadCount((count) => count + 1), [])
 
-  return { ...data, removeQuiz }
+  return { ...data, reload }
 }

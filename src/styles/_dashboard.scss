@@ -8,3 +8,22 @@
 .dashboard__block {
   @extend %panel;
 }
+
+.dashboard__table {
+  th {
+    white-space: nowrap;
+    // Anchors visually hidden headers, which are absolutely positioned, inside
+    // the scrolling table. Otherwise they are placed against the page and
+    // widen it, so the whole page scrolls sideways instead of the table.
+    position: relative;
+  }
+
+  td {
+    vertical-align: middle;
+  }
+}
+
+// Table cells ignore max-width, so the link truncates inside a block instead.
+.dashboard__link {
+  max-width: 12rem;
+}
