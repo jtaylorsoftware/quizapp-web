@@ -11,7 +11,6 @@ import {
   UserRegistration,
 } from './models'
 import { config } from './config'
-import { MAX_PAGE_LIMIT } from 'schemas/common'
 
 /**
  * Loads the current user's profile data.
@@ -66,14 +65,18 @@ export const changePassword = async (
 }
 
 /**
- * Gets the first page of the current user's quizzes in the given format, either
- * `'listing'` or `'full'`. The page holds as many quizzes as the API allows.
+ * Gets one page of the current user's quizzes, newest first, in the given format,
+ * either `'listing'` or `'full'`.
+ * @param page 1-based number of the page to get.
+ * @param limit Most quizzes on a page, up to `MAX_PAGE_LIMIT`.
  */
 export const getQuizzes = async <T extends QuizListFormat>(
-  format: T
+  format: T,
+  page: number,
+  limit: number
 ): Promise<ApiResult<Page<QuizListType<T>[number]>>> => {
   const response = await fetch(
-    `${config.baseUrl}/users/me/quizzes?format=${format}&limit=${MAX_PAGE_LIMIT}`,
+    `${config.baseUrl}/users/me/quizzes?format=${format}&page=${page}&limit=${limit}`,
     {
       method: 'GET',
       headers: {
@@ -86,14 +89,18 @@ export const getQuizzes = async <T extends QuizListFormat>(
 }
 
 /**
- * Gets the first page of the current user's quiz results in the given format, either
- * `'listing'` or `'full'`. The page holds as many results as the API allows.
+ * Gets one page of the current user's quiz results, newest first, in the given
+ * format, either `'listing'` or `'full'`.
+ * @param page 1-based number of the page to get.
+ * @param limit Most results on a page, up to `MAX_PAGE_LIMIT`.
  */
 export const getResults = async <T extends ResultFormat>(
-  format: T
+  format: T,
+  page: number,
+  limit: number
 ): Promise<ApiResult<Page<ResultListType<T>[number]>>> => {
   const response = await fetch(
-    `${config.baseUrl}/users/me/results?format=${format}&limit=${MAX_PAGE_LIMIT}`,
+    `${config.baseUrl}/users/me/results?format=${format}&page=${page}&limit=${limit}`,
     {
       method: 'GET',
       headers: {

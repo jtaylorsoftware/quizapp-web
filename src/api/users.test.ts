@@ -18,27 +18,29 @@ describe('users API', () => {
     mockFetch.mockReset()
   })
 
-  it('requests the most quizzes one page allows and returns the page', async () => {
-    mockFetch.mockResolvedValueOnce(json(page))
+  it('requests the given page of quizzes and returns it', async () => {
+    const secondPage = { ...page, page: 2, limit: 10 }
+    mockFetch.mockResolvedValueOnce(json(secondPage))
 
-    const result = await getQuizzes('listing')
+    const result = await getQuizzes('listing', 2, 10)
 
     expect(mockFetch.mock.calls[0][0]).toBe(
-      `${config.baseUrl}/users/me/quizzes?format=listing&limit=${MAX_PAGE_LIMIT}`
+      `${config.baseUrl}/users/me/quizzes?format=listing&page=2&limit=10`
     )
     expect(result.status).toBe(200)
-    expect('data' in result && result.data).toEqual(page)
+    expect('data' in result && result.data).toEqual(secondPage)
   })
 
-  it('requests the most results one page allows and returns the page', async () => {
-    mockFetch.mockResolvedValueOnce(json(page))
+  it('requests the given page of results and returns it', async () => {
+    const secondPage = { ...page, page: 2, limit: 10 }
+    mockFetch.mockResolvedValueOnce(json(secondPage))
 
-    const result = await getResults('listing')
+    const result = await getResults('listing', 2, 10)
 
     expect(mockFetch.mock.calls[0][0]).toBe(
-      `${config.baseUrl}/users/me/results?format=listing&limit=${MAX_PAGE_LIMIT}`
+      `${config.baseUrl}/users/me/results?format=listing&page=2&limit=10`
     )
-    expect('data' in result && result.data).toEqual(page)
+    expect('data' in result && result.data).toEqual(secondPage)
   })
 
   it('sends the current password with an email change', async () => {

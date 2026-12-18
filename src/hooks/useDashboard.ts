@@ -3,6 +3,7 @@ import { ID, ResultListType, QuizListType, User } from 'api/models'
 import { useCallback, useState } from 'react'
 import { useMountedEffect } from 'hooks'
 import { Failure, isSuccess } from 'api/api-result'
+import { MAX_PAGE_LIMIT } from 'schemas/common'
 
 type LoadingData<T> = {
   loading: boolean
@@ -36,7 +37,7 @@ export const useDashboard = (user: User | null | undefined): DashboardData => {
 
   useMountedEffect(
     (status) => {
-      API.User.getQuizzes('listing').then((result) => {
+      API.User.getQuizzes('listing', 1, MAX_PAGE_LIMIT).then((result) => {
         if (status.mounted) {
           if (isSuccess(result)) {
             setData((prev) => {
@@ -67,7 +68,7 @@ export const useDashboard = (user: User | null | undefined): DashboardData => {
 
   useMountedEffect(
     (status) => {
-      API.User.getResults('listing').then((result) => {
+      API.User.getResults('listing', 1, MAX_PAGE_LIMIT).then((result) => {
         if (status.mounted) {
           if (isSuccess(result)) {
             setData((prev) => {
