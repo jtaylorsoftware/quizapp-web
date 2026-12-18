@@ -30,8 +30,16 @@ const ResultRow = ({
   )
   return (
     <tr>
-      <td className='fw-semibold'>{title}</td>
-      <td>{createdBy}</td>
+      <td className='fw-semibold'>
+        <div className='dashboard__truncated text-truncate' title={title}>
+          {title}
+        </div>
+      </td>
+      <td>
+        <div className='dashboard__truncated text-truncate' title={createdBy}>
+          {createdBy}
+        </div>
+      </td>
       {score !== undefined ? (
         <td>{(score * 100.0).toFixed(2)}%</td>
       ) : (

@@ -1,12 +1,22 @@
 import React from 'react'
-import { Stack, Table } from 'react-bootstrap'
+import { Stack } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
 
 import { Page, QuizListing } from 'api/models'
 
 import Spinner from 'components/common/Spinner'
 import QuizRow from './QuizRow'
-import TableFooter from './TableFooter'
+import PagedTable, { Column } from './PagedTable'
+
+const COLUMNS: Column[] = [
+  { name: 'Title' },
+  { name: 'Questions' },
+  { name: 'Responses' },
+  { name: 'Created' },
+  { name: 'Status' },
+  { name: 'Link' },
+  { name: 'Actions', visuallyHidden: true },
+]
 
 type Props = {
   loading: boolean
@@ -36,33 +46,16 @@ const QuizTable = ({ loading, page, onPageChange, onQuizDeleted }: Props) => {
       ) : page == null || page.total === 0 ? (
         <h6 className='mb-0'>You haven't made any quizzes!</h6>
       ) : (
-        <>
-          <Table hover responsive className='dashboard__table mb-0'>
-            <thead>
-              <tr>
-                <th>Title</th>
-                <th>Questions</th>
-                <th>Responses</th>
-                <th>Created</th>
-                <th>Status</th>
-                <th>Link</th>
-                <th>
-                  <span className='visually-hidden'>Actions</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {page.items.map((quiz) => (
-                <QuizRow key={quiz.id} quiz={quiz} onDeleted={onQuizDeleted} />
-              ))}
-            </tbody>
-          </Table>
-          <TableFooter
-            page={page}
-            onPageChange={onPageChange}
-            label='Quiz pages'
-          />
-        </>
+        <PagedTable
+          label='Quizzes'
+          pagesLabel='Quiz pages'
+          columns={COLUMNS}
+          page={page}
+          onPageChange={onPageChange}>
+          {page.items.map((quiz) => (
+            <QuizRow key={quiz.id} quiz={quiz} onDeleted={onQuizDeleted} />
+          ))}
+        </PagedTable>
       )}
     </Stack>
   )

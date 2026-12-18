@@ -40,7 +40,11 @@ const QuizRow = ({
 
   return (
     <tr>
-      <td className='fw-semibold'>{title}</td>
+      <td className='fw-semibold'>
+        <div className='dashboard__truncated text-truncate' title={title}>
+          {title}
+        </div>
+      </td>
       <td>{questionCount}</td>
       <td>{resultsCount}</td>
       <td className='text-muted'>{timestamp}</td>
@@ -48,7 +52,7 @@ const QuizRow = ({
         {isExpired ? 'Expired' : 'Open'}
       </td>
       <td>
-        <div className='dashboard__link text-truncate'>
+        <div className='dashboard__truncated text-truncate'>
           <Link target='_blank' to={linkToQuiz}>
             {linkToQuiz}
           </Link>

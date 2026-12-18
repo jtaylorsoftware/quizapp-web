@@ -1,11 +1,19 @@
 import React from 'react'
-import { Stack, Table } from 'react-bootstrap'
+import { Stack } from 'react-bootstrap'
 
 import { Page, ResultListing } from 'api/models'
 
 import Spinner from 'components/common/Spinner'
 import ResultRow from './ResultRow'
-import TableFooter from './TableFooter'
+import PagedTable, { Column } from './PagedTable'
+
+const COLUMNS: Column[] = [
+  { name: 'Quiz' },
+  { name: 'Created By' },
+  { name: 'Score' },
+  { name: 'Submitted' },
+  { name: 'Actions', visuallyHidden: true },
+]
 
 type Props = {
   loading: boolean
@@ -28,31 +36,16 @@ const ResultTable = ({ loading, page, onPageChange }: Props) => {
       ) : page == null || page.total === 0 ? (
         <h6 className='mb-0'>You haven't taken any quizzes!</h6>
       ) : (
-        <>
-          <Table hover responsive className='dashboard__table mb-0'>
-            <thead>
-              <tr>
-                <th>Quiz</th>
-                <th>Created By</th>
-                <th>Score</th>
-                <th>Submitted</th>
-                <th>
-                  <span className='visually-hidden'>Actions</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {page.items.map((result) => (
-                <ResultRow key={result.id} result={result} />
-              ))}
-            </tbody>
-          </Table>
-          <TableFooter
-            page={page}
-            onPageChange={onPageChange}
-            label='Result pages'
-          />
-        </>
+        <PagedTable
+          label='Quiz results'
+          pagesLabel='Result pages'
+          columns={COLUMNS}
+          page={page}
+          onPageChange={onPageChange}>
+          {page.items.map((result) => (
+            <ResultRow key={result.id} result={result} />
+          ))}
+        </PagedTable>
       )}
     </Stack>
   )

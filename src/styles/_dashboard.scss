@@ -9,21 +9,38 @@
   @extend %panel;
 }
 
+// Every row has the same height, so a page padded with empty rows up to the
+// page size is exactly as tall as a full page. Cells don't wrap, so their
+// content can't make a row taller.
+$dashboard-row-height: 3.25rem;
+
 .dashboard__table {
-  th {
+  th,
+  td {
     white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  th {
     // Anchors visually hidden headers, which are absolutely positioned, inside
     // the scrolling table. Otherwise they are placed against the page and
     // widen it, so the whole page scrolls sideways instead of the table.
     position: relative;
   }
 
-  td {
-    vertical-align: middle;
+  > tbody > tr {
+    height: $dashboard-row-height;
   }
 }
 
-// Table cells ignore max-width, so the link truncates inside a block instead.
-.dashboard__link {
-  max-width: 12rem;
+// Padding rows keep their border width, so they match the height of real
+// rows, but show nothing, including on hover.
+.dashboard__padding-row > td {
+  border-bottom-color: transparent;
+  --bs-table-bg-state: transparent !important;
+}
+
+// Table cells ignore max-width, so long text truncates inside a block instead.
+.dashboard__truncated {
+  max-width: 14rem;
 }
