@@ -6,6 +6,8 @@ import Login from 'components/user/Login'
 
 import QuizEditor from 'components/quiz/editor/QuizEditor'
 import Dashboard from 'components/user/dashboard/Dashboard'
+import UserQuizzes from 'components/user/dashboard/UserQuizzes'
+import UserResults from 'components/user/dashboard/UserResults'
 import Profile from 'components/user/profile/Profile'
 import QuizResult from 'components/quiz/result/QuizResult'
 import QuizResultList from 'components/quiz/result/QuizResultList'
@@ -41,6 +43,26 @@ const App = () => {
           element={
             <RequireAuth redirectTo={'/login'}>
               <Profile />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path='/quizzes'
+          element={
+            <RequireAuth redirectTo={'/login'}>
+              <RequireRole allowedRoles={['teacher']}>
+                <UserQuizzes />
+              </RequireRole>
+            </RequireAuth>
+          }
+        />
+        <Route
+          path='/results'
+          element={
+            <RequireAuth redirectTo={'/login'}>
+              <RequireRole allowedRoles={['student']}>
+                <UserResults />
+              </RequireRole>
             </RequireAuth>
           }
         />

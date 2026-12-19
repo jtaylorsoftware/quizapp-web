@@ -4,7 +4,7 @@ import { Col, Container, Row } from 'react-bootstrap'
 import { useAppSelector } from 'hooks'
 
 import Spinner from 'components/common/Spinner'
-import UserInfo from './UserInfo'
+import AccountSettings from './AccountSettings'
 
 const colSize = {
   sm: 10,
@@ -14,8 +14,8 @@ const colSize = {
 }
 
 /**
- * Page showing the signed-in user's account info, where they can change their
- * email or password or delete their account.
+ * Page where the signed-in user can change their email or password or delete
+ * their account.
  */
 const Profile = () => {
   const loading = useAppSelector((state) => state.user.loading)
@@ -27,7 +27,7 @@ const Profile = () => {
       <Container fluid className='dashboard'>
         <Row className='pt-1 mt-1'>
           <Col {...colSize} className='dashboard__block mx-auto'>
-            <UserInfo />
+            <AccountSettings />
           </Col>
         </Row>
       </Container>

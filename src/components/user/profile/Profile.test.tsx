@@ -27,10 +27,12 @@ describe('Profile', () => {
     expect(screen.queryByRole('status')).not.toBeNull()
   })
 
-  it('renders user info', () => {
+  it('renders the account settings without the user info', () => {
     render(<Profile />, mockState)
-    expect(screen.queryByText(/hello/i)).not.toBeNull()
-    expect(screen.queryByText(/email:/i)).not.toBeNull()
-    expect(screen.queryByText(/joined/i)).not.toBeNull()
+    expect(
+      screen.getByRole('heading', { name: /account settings/i })
+    ).toBeInTheDocument()
+    expect(screen.queryByText(/hello/i)).toBeNull()
+    expect(screen.queryByText(/joined/i)).toBeNull()
   })
 })

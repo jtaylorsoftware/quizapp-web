@@ -8,6 +8,8 @@ export { useQuery } from './useQuery'
 export { useConfirmModal } from './useConfirmModal'
 export type { ConfirmModalProps } from './useConfirmModal'
 export { useDashboard } from './useDashboard'
+export { usePageParam } from './usePageParam'
+export { useUserQuizzes, useUserResults } from './useUserLists'
 export { useMountedEffect } from './useMountedEffect'
 
 export const useAppDispatch = useDispatch.withTypes<AppDispatch>()

@@ -77,6 +77,11 @@ describe('Navbar', () => {
     render(<Navbar />, mockStore)
     expect(screen.queryByText('Create')).not.toBeNull()
     expect(screen.queryByText('Dashboard')).not.toBeNull()
+    expect(screen.getByRole('link', { name: 'Quizzes' })).toHaveAttribute(
+      'href',
+      '/quizzes'
+    )
+    expect(screen.queryByRole('link', { name: 'Results' })).toBeNull()
     expect(screen.queryByText('Profile')).not.toBeNull()
     expect(screen.queryByText('Logout')).not.toBeNull()
   })
@@ -104,6 +109,11 @@ describe('Navbar', () => {
     render(<Navbar />, mockStore)
     expect(screen.queryByText('Create')).toBeNull()
     expect(screen.queryByText('Dashboard')).not.toBeNull()
+    expect(screen.getByRole('link', { name: 'Results' })).toHaveAttribute(
+      'href',
+      '/results'
+    )
+    expect(screen.queryByRole('link', { name: 'Quizzes' })).toBeNull()
     expect(screen.queryByText('Profile')).not.toBeNull()
     expect(screen.queryByText('Logout')).not.toBeNull()
   })

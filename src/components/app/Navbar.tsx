@@ -37,6 +37,16 @@ const Navbar = () => {
                 <Nav.Link as={Link} to='/dashboard'>
                   Dashboard
                 </Nav.Link>
+                {role === 'teacher' && (
+                  <Nav.Link as={Link} to='/quizzes'>
+                    Quizzes
+                  </Nav.Link>
+                )}
+                {role === 'student' && (
+                  <Nav.Link as={Link} to='/results'>
+                    Results
+                  </Nav.Link>
+                )}
                 <Nav.Link as={Link} to='/profile'>
                   Profile
                 </Nav.Link>

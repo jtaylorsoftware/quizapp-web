@@ -44,25 +44,72 @@ describe('App', () => {
     expect(screen.getByText(/Assessing others/)).toBeInTheDocument()
   })
 
-  it('renders the dashboard without user info on /dashboard', () => {
+  it('renders the dashboard with user info on /dashboard', () => {
     mockState.auth!.token = 'token'
     mockState.auth!.isAuthenticated = true
     mockState.user!.user!.role = 'teacher'
 
     render(<App />, mockState, '/dashboard')
 
-    expect(screen.queryByText(/quizzes you created/i)).not.toBeNull()
-    expect(screen.queryByText(/hello/i)).toBeNull()
+    expect(screen.queryByText(/hello/i)).not.toBeNull()
+    expect(
+      screen.queryByRole('link', { name: /create a quiz/i })
+    ).not.toBeNull()
+    expect(screen.queryByText(/quizzes you created/i)).toBeNull()
   })
 
-  it('renders the user info on /profile', () => {
+  it('renders the account settings without user info on /profile', () => {
     mockState.auth!.token = 'token'
     mockState.auth!.isAuthenticated = true
 
     render(<App />, mockState, '/profile')
 
-    expect(screen.queryByText(/hello/i)).not.toBeNull()
-    expect(screen.queryByText(/email:/i)).not.toBeNull()
+    expect(screen.queryByText(/account settings/i)).not.toBeNull()
+    expect(screen.queryByText(/hello/i)).toBeNull()
+  })
+
+  it('renders the quiz table for teacher on /quizzes', () => {
+    mockState.auth!.token = 'token'
+    mockState.auth!.isAuthenticated = true
+    mockState.user!.user!.role = 'teacher'
+
+    render(<App />, mockState, '/quizzes')
+
+    expect(screen.queryByText(/quizzes you created/i)).not.toBeNull()
+  })
+
+  it('renders a 403 page for student on /quizzes', () => {
+    mockState.auth!.token = 'token'
+    mockState.auth!.isAuthenticated = true
+    mockState.user!.user!.role = 'student'
+
+    render(<App />, mockState, '/quizzes')
+
+    expect(
+      screen.queryByText(/You are not authorized to view this resource./i)
+    ).not.toBeNull()
+  })
+
+  it('renders the result table for student on /results', () => {
+    mockState.auth!.token = 'token'
+    mockState.auth!.isAuthenticated = true
+    mockState.user!.user!.role = 'student'
+
+    render(<App />, mockState, '/results')
+
+    expect(screen.queryByText(/your quiz results/i)).not.toBeNull()
+  })
+
+  it('renders a 403 page for teacher on /results', () => {
+    mockState.auth!.token = 'token'
+    mockState.auth!.isAuthenticated = true
+    mockState.user!.user!.role = 'teacher'
+
+    render(<App />, mockState, '/results')
+
+    expect(
+      screen.queryByText(/You are not authorized to view this resource./i)
+    ).not.toBeNull()
   })
 
   it('redirects to login from /profile when not signed in', () => {
