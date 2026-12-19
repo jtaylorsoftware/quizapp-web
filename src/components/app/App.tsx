@@ -91,7 +91,7 @@ const App = () => {
           }
         />
 
-        <Route element={<ErrorPage status={404} />} />
+        <Route path='*' element={<ErrorPage status={404} />} />
       </Routes>
     </>
   )

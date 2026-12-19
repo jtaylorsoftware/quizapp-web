@@ -178,4 +178,13 @@ describe('App', () => {
 
     expect(screen.queryByText(/results for:/i)).not.toBeNull()
   })
+
+  it('renders a 404 page on an unknown route while keeping route path', () => {
+    render(<App />, mockStore, '/no-such-page')
+
+    expect(screen.getByText(/wasn't found/i)).toBeInTheDocument()
+    expect(screen.getByTestId('router-location').textContent).toContain(
+      '/no-such-page'
+    )
+  })
 })
