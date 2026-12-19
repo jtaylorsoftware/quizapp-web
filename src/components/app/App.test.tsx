@@ -12,6 +12,12 @@ vi.mock('hooks', async (importOriginal) => {
     useQuiz: vi.fn(() => [clone(scoredQuiz), null, false]),
     useResultList: vi.fn(() => [[], null, false]),
     useSingleResult: vi.fn(() => [null, null, false]),
+    useDashboard: vi.fn(() => ({
+      quizzes: { loading: false },
+      results: { loading: false },
+    })),
+    useUserQuizzes: vi.fn(() => ({ loading: false, removeItem: vi.fn() })),
+    useUserResults: vi.fn(() => ({ loading: false, removeItem: vi.fn() })),
   }
 })
 import * as state from 'mocks/state'
