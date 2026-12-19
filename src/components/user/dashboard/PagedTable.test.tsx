@@ -83,4 +83,10 @@ describe('PagedTable', () => {
     await user.click(screen.getByRole('button', { name: '2' }))
     expect(onPageChange).toHaveBeenCalledWith(2)
   })
+
+  it('shows no range for a page past the last one', () => {
+    renderTable({ page: makePage({ items: [], page: 2, total: 10 }) })
+    expect(screen.queryByText(/showing/i)).toBeNull()
+    expect(screen.getByRole('navigation')).toBeInTheDocument()
+  })
 })

@@ -31,9 +31,9 @@ const ResultTable = ({ loading, page, onPageChange }: Props) => {
   return (
     <Stack gap={3}>
       <h3 className='mb-0'>Your Quiz Results</h3>
-      {loading && page == null ? (
+      {loading && (page == null || page.items.length === 0) ? (
         <Spinner />
-      ) : page == null || page.total === 0 ? (
+      ) : page == null ? null : page.total === 0 ? (
         <h6 className='mb-0'>You haven't taken any quizzes!</h6>
       ) : (
         <PagedTable

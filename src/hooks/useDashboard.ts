@@ -13,16 +13,20 @@ type LoadingData<T> = {
 type DashboardData = {
   quizzes: LoadingData<Page<QuizListing>>
   results: LoadingData<Page<ResultListing>>
-  /** Loads the current page again, such as after a quiz on it was deleted. */
-  reload: () => void
+  /**
+   * Takes a deleted quiz off the shown page at once, then loads the page again
+   * to fill the gap it leaves.
+   */
+  removeQuiz: (id: string) => void
 }
 
-type DashboardLists = Omit<DashboardData, 'reload'>
+type DashboardLists = Omit<DashboardData, 'removeQuiz'>
 
 /**
  * Loads one page of the signed-in user's dashboard list: their quizzes for a
  * teacher or their results for a student. Loads again when the user or page
- * changes, or on `reload`.
+ * changes, or after `removeQuiz`. If a load fails, the page already shown is
+ * kept alongside the error.
  * @param page 1-based number of the page to load.
  * @param limit Most items on a page.
  */
@@ -58,8 +62,8 @@ export const useDashboard = (
         setData((prev) => ({
           ...prev,
           quizzes: isSuccess(result)
-            ? { loading: false, data: result.data }
-            : { loading: false, error: result },
+            ? { loading: false, data: result.data, error: null }
+            : { ...prev.quizzes, loading: false, error: result },
         }))
       })
     },
@@ -82,15 +86,31 @@ export const useDashboard = (
         setData((prev) => ({
           ...prev,
           results: isSuccess(result)
-            ? { loading: false, data: result.data }
-            : { loading: false, error: result },
+            ? { loading: false, data: result.data, error: null }
+            : { ...prev.results, loading: false, error: result },
         }))
       })
     },
     [userId, role, page, limit, reloadCount]
   )
 
-  const reload = useCallback(() => setReloadCount((count) => count + 1), [])
+  const removeQuiz = useCallback((id: string) => {
+    setData((prev) => {
+      const page = prev.quizzes.data
+      if (page == null || !page.items.some((quiz) => quiz.id === id)) {
+        return prev
+      }
+      const items = page.items.filter((quiz) => quiz.id !== id)
+      return {
+        ...prev,
+        quizzes: {
+          ...prev.quizzes,
+          data: { ...page, items, total: page.total - 1 },
+        },
+      }
+    })
+    setReloadCount((count) => count + 1)
+  }, [])
 
-  return { ...data, reload }
+  return { ...data, removeQuiz }
 }

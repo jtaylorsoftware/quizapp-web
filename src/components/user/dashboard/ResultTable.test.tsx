@@ -44,10 +44,33 @@ describe('ResultTable', () => {
     expect(screen.queryByRole('status')).not.toBeNull()
   })
 
+  it('renders a spinner while the next page loads over an empty page', () => {
+    renderTable({
+      loading: true,
+      page: makePage({ items: [], page: 2, total: 10 }),
+    })
+    expect(screen.queryByRole('status')).not.toBeNull()
+    expect(screen.queryByRole('table')).toBeNull()
+  })
+
+  it('keeps showing a page with results while the next page loads', () => {
+    renderTable({ loading: true, page: makePage({ total: 25 }) })
+    expect(screen.queryByRole('status')).toBeNull()
+    expect(screen.getByRole('table')).toBeInTheDocument()
+  })
+
+  it('shows an empty page past the last one without a spinner once loaded', () => {
+    renderTable({ page: makePage({ items: [], page: 2, total: 10 }) })
+    expect(screen.queryByRole('status')).toBeNull()
+    expect(screen.getByRole('table')).toBeInTheDocument()
+    expect(screen.queryByText(/you haven't taken any quizzes/i)).toBeNull()
+  })
+
   it('should display a message if no results are made', () => {
     renderTable({ page: makePage({ items: [] }) })
     expect(screen.queryByText(/you haven't taken any quizzes/i)).not.toBeNull()
     expect(screen.queryByRole('table')).toBeNull()
+    expect(screen.queryByRole('status')).toBeNull()
   })
 
   it('renders a table row for each result on the page', () => {
@@ -80,5 +103,11 @@ describe('ResultTable', () => {
     const user = userEvent.setup()
     await user.click(screen.getByRole('button', { name: /next/i }))
     expect(onPageChange).toHaveBeenCalledWith(3)
+  })
+
+  it('does not say there are no results when no page has loaded', () => {
+    renderTable({ page: undefined })
+    expect(screen.queryByText(/you haven't taken any quizzes/i)).toBeNull()
+    expect(screen.queryByRole('table')).toBeNull()
   })
 })

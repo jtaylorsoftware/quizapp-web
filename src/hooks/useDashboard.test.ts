@@ -4,7 +4,7 @@ import clone from 'clone'
 vi.mock('api')
 import API from 'api'
 
-import { Success } from 'api/api-result'
+import { Failure, Success } from 'api/api-result'
 import { User } from 'api/models'
 import { quizResults, quizzes, user } from 'mocks/state'
 import { useDashboard } from './useDashboard'
@@ -72,17 +72,60 @@ describe('useDashboard', () => {
     await waitFor(() => expect(result.current.quizzes.data).toEqual(secondPage))
   })
 
-  it('loads the current page again on reload', async () => {
+  it('keeps the shown page when loading another page fails', async () => {
+    const teacher = makeUser({ role: 'teacher' })
+    const { result, rerender } = renderHook(
+      ({ page }) => useDashboard(teacher, page, 10),
+      { initialProps: { page: 1 } }
+    )
+    await waitFor(() => expect(result.current.quizzes.loading).toBe(false))
+
+    const failure = new Failure(500, [])
+    vi.mocked(API.User.getQuizzes).mockResolvedValueOnce(failure)
+    rerender({ page: 2 })
+
+    await waitFor(() => expect(result.current.quizzes.error).toBe(failure))
+    expect(result.current.quizzes.loading).toBe(false)
+    expect(result.current.quizzes.data).toEqual(pageOf(quizzes))
+  })
+
+  it('clears the error once a page loads', async () => {
+    const teacher = makeUser({ role: 'teacher' })
+    vi.mocked(API.User.getQuizzes).mockResolvedValueOnce(new Failure(500, []))
+    const { result, rerender } = renderHook(
+      ({ page }) => useDashboard(teacher, page, 10),
+      { initialProps: { page: 1 } }
+    )
+    await waitFor(() => expect(result.current.quizzes.error).not.toBeNull())
+
+    rerender({ page: 2 })
+
+    await waitFor(() => expect(result.current.quizzes.error).toBeNull())
+    expect(result.current.quizzes.data).toEqual(pageOf(quizzes))
+  })
+
+  it('takes a removed quiz off the page at once and loads the page again', async () => {
+    const teacher = makeUser({ role: 'teacher' })
+    const { result } = renderHook(() => useDashboard(teacher, 1, 10))
+    await waitFor(() => expect(result.current.quizzes.loading).toBe(false))
+    const [removed, ...rest] = quizzes
+
+    vi.mocked(API.User.getQuizzes).mockReturnValueOnce(new Promise(() => {}))
+    act(() => result.current.removeQuiz(removed.id))
+
+    expect(result.current.quizzes.data?.items).toEqual(rest)
+    expect(result.current.quizzes.data?.total).toBe(quizzes.length - 1)
+    expect(API.User.getQuizzes).toHaveBeenCalledTimes(2)
+  })
+
+  it('leaves the page alone when removing a quiz not on it', async () => {
     const teacher = makeUser({ role: 'teacher' })
     const { result } = renderHook(() => useDashboard(teacher, 1, 10))
     await waitFor(() => expect(result.current.quizzes.loading).toBe(false))
 
-    vi.mocked(API.User.getQuizzes).mockResolvedValueOnce(
-      new Success(pageOf([]), 200)
-    )
-    act(() => result.current.reload())
+    vi.mocked(API.User.getQuizzes).mockReturnValueOnce(new Promise(() => {}))
+    act(() => result.current.removeQuiz('not-on-page'))
 
-    expect(API.User.getQuizzes).toHaveBeenCalledTimes(2)
-    await waitFor(() => expect(result.current.quizzes.data).toEqual(pageOf([])))
+    expect(result.current.quizzes.data).toEqual(pageOf(quizzes))
   })
 })

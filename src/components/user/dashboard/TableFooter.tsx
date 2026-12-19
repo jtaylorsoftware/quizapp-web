@@ -23,11 +23,14 @@ export const countPages = ({ total, limit }: Page<unknown>): number =>
 const TableFooter = ({ page, onPageChange, label }: Props) => {
   const first = (page.page - 1) * page.limit + 1
   const last = first + page.items.length - 1
+  // A page past the last one has no items until the dashboard moves back to
+  // the last page, and a range like 11–10 would make no sense. The element
+  // stays so the page controls keep their place.
+  const range =
+    page.items.length > 0 ? `Showing ${first}–${last} of ${page.total}` : null
   return (
     <div className='d-flex flex-wrap align-items-center justify-content-between gap-2'>
-      <small className='text-muted'>
-        Showing {first}–{last} of {page.total}
-      </small>
+      <small className='text-muted'>{range}</small>
       <TablePagination
         page={page.page}
         pageCount={countPages(page)}

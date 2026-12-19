@@ -10,6 +10,9 @@ import * as state from 'mocks/state'
 vi.mock('store/user/thunks')
 import { deleteQuiz } from 'store/user/thunks'
 
+vi.mock('store/alerts/thunks')
+import { createAlert } from 'store/alerts/thunks'
+
 vi.mock('hooks', async (importOriginal) => {
   const actual = await importOriginal<typeof import('hooks')>()
   return { ...actual, useDashboard: vi.fn() }
@@ -19,6 +22,7 @@ import { useDashboard } from 'hooks'
 import Dashboard from './Dashboard'
 import { RootState } from 'store/store'
 import { Page, QuizListing, ResultListing } from 'api/models'
+import { Failure } from 'api/api-result'
 
 type DashboardData = ReturnType<typeof useDashboard>
 
@@ -38,7 +42,7 @@ const makeDashboardData = (
     loading: false,
     data: makePage<ResultListing>(clone(state.quizResults)),
   },
-  reload: vi.fn(),
+  removeQuiz: vi.fn(),
   ...overrides,
 })
 
@@ -50,6 +54,8 @@ describe('Dashboard', () => {
     mockState = clone(state)
     mockState.auth!.isAuthenticated = true
     useDashboardMock.mockReset()
+    vi.mocked(createAlert).mockReset()
+    vi.mocked(createAlert).mockReturnValue(async () => {})
     useDashboardMock.mockReturnValue(makeDashboardData())
   })
 
@@ -115,6 +121,11 @@ describe('Dashboard', () => {
     expect(useDashboardMock).toHaveBeenCalledWith(mockState.user!.user, 1, 10)
   })
 
+  it('loads the first page when the URL names a page too large to send', () => {
+    render(<Dashboard />, mockState, '/dashboard?page=1e21')
+    expect(useDashboardMock).toHaveBeenCalledWith(mockState.user!.user, 1, 10)
+  })
+
   it('puts the page chosen in the URL', async () => {
     mockState.user!.user!.role = 'student'
     useDashboardMock.mockReturnValue(
@@ -154,7 +165,7 @@ describe('Dashboard', () => {
     )
   })
 
-  it('reloads the page after a quiz on it is deleted', async () => {
+  it('removes a quiz from the page after it is deleted', async () => {
     vi.mocked(deleteQuiz).mockReturnValue(async () => true)
     const data = makeDashboardData()
     useDashboardMock.mockReturnValue(data)
@@ -166,6 +177,28 @@ describe('Dashboard', () => {
     const { getByText } = within(screen.getByRole('dialog'))
     await user.click(getByText(/yes, delete/i))
 
-    await waitFor(() => expect(data.reload).toHaveBeenCalled())
+    await waitFor(() =>
+      expect(data.removeQuiz).toHaveBeenCalledWith(state.quizzes[0].id)
+    )
+  })
+
+  it('alerts once when a page fails to load, keeping the shown page', () => {
+    mockState.user!.user!.role = 'teacher'
+    const data = makeDashboardData()
+    data.quizzes.error = new Failure(500, [])
+    useDashboardMock.mockReturnValue(data)
+    const { rerender } = render(<Dashboard />, mockState)
+    rerender(<Dashboard />)
+
+    expect(createAlert).toHaveBeenCalledTimes(1)
+    expect(createAlert).toHaveBeenCalledWith(
+      expect.objectContaining({ type: 'danger' })
+    )
+    expect(screen.getByRole('table')).toBeInTheDocument()
+  })
+
+  it('does not alert when the page loads', () => {
+    render(<Dashboard />, mockState)
+    expect(createAlert).not.toHaveBeenCalled()
   })
 })
